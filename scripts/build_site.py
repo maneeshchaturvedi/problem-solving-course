@@ -229,6 +229,7 @@ def wrap_page(title: str, description: str, body: str, active_nav: str) -> str:
   <meta name="twitter:image" content="https://maneeshchaturvedi.github.io/problem-solving-course/assets/og-card.png" />
   <link rel="stylesheet" href="assets/style.css" />
   <script src="assets/videos.js"></script>
+  <script data-goatcounter="https://maneeshchaturvedi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 {render_header(active_nav)}
