@@ -1,6 +1,8 @@
 # A 10-Day Course in Problem Solving with Java
 
-> **Data structures, algorithms, and practical product-flavoured problems for the coding interview — complete book, interactive GitHub Pages reader, 142 runnable Java solutions, and companion 10-day video series.**
+> **Data structures, algorithms, and practical product-flavoured problems for the coding interview — complete book, interactive GitHub Pages reader, 143 runnable Java solutions, and companion 10-day video series.**
+
+**Live Companion Website:** https://maneeshchaturvedi.github.io/problem-solving-course/
 
 ## What's Inside
 
