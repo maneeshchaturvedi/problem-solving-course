@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code Explorer · Practical Problem Solving in Java</title>
+  <meta name="description" content="Browse all 143 standalone runnable Java solutions from the 10-day coding interview course." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/videos.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">PS/Java</span>
+        <span>Problem Solving in Java</span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link " href="index.html">Course</a>
+      <a class="nav-link " href="day-01.html">Chapters</a>
+      <a class="nav-link active" href="code.html">Code Explorer (143)</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.pdf" target="_blank">PDF</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.epub">EPUB</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" aria-label="Search">
+        <span>🔍 Search…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Dark/Light Theme">☀️</button>
+    </div>
+  </div>
+</header>
+<div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search course">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input id="search-input" type="search" placeholder="Search chapters, patterns, algorithms, or Java files…" autocomplete="off" />
+      <kbd style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">ESC</kbd>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+
+<main class="container" style="max-width:1380px">
+  <div class="section-head" style="margin-top:8px">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:32px;letter-spacing:-0.03em">Java Code Explorer</h1>
+      <p>Browse, filter, and copy all 143 standalone Java solutions. Every file runs directly with <code>java code/dayXX/File.java</code> (JDK 17+).</p>
+    </div>
+  </div>
+  <div id="code-explorer" class="code-explorer">
+    <div class="code-list-panel">
+      <input id="code-filter-input" class="code-filter-input" type="search" placeholder="Filter by class or topic…" />
+      <div id="day-chips" class="filter-chips"></div>
+      <div id="code-file-list" class="code-file-list"></div>
+    </div>
+    <div class="code-viewer-panel">
+      <div class="code-viewer-head">
+        <div>
+          <div id="viewer-filename" style="font-family:var(--font-mono);font-size:16px;font-weight:800;color:var(--cyan)">Loading…</div>
+          <div id="viewer-desc" style="font-size:13.5px;color:var(--text-muted);margin-top:3px"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <code id="viewer-runcmd" style="font-family:var(--font-mono);font-size:12.5px;padding:6px 10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border);color:var(--emerald)"></code>
+          <button id="viewer-copy-btn" class="btn-secondary" type="button" style="padding:7px 14px;font-size:13px">Copy Java</button>
+        </div>
+      </div>
+      <pre id="viewer-pre" class="code-viewer-pre"><code>Select a file from the left panel…</code></pre>
+    </div>
+  </div>
+</main>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

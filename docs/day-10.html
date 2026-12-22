@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Day 10 — Mock Interviews &amp; Final Review · Practical Problem Solving in Java</title>
+  <meta name="description" content="Realistic 60-minute mock protocol, 3 full worked mocks, 10-problem cold re-solve list &amp; Day-Of checklist." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/videos.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">PS/Java</span>
+        <span>Problem Solving in Java</span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link " href="index.html">Course</a>
+      <a class="nav-link active" href="day-01.html">Chapters</a>
+      <a class="nav-link " href="code.html">Code Explorer (143)</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.pdf" target="_blank">PDF</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.epub">EPUB</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" aria-label="Search">
+        <span>🔍 Search…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Dark/Light Theme">☀️</button>
+    </div>
+  </div>
+</header>
+<div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search course">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input id="search-input" type="search" placeholder="Search chapters, patterns, algorithms, or Java files…" autocomplete="off" />
+      <kbd style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">ESC</kbd>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+
+<div class="docs-layout">
+  
+<aside class="sidebar">
+  <div class="sidebar-group-title">10-Day Curriculum</div>
+  <a class="sidebar-link " href="day-01.html" data-chapter-slug="day-01"><span><strong>Day 01</strong> · The Interview Playbook &amp; the Java Toolkit</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-02.html" data-chapter-slug="day-02"><span><strong>Day 02</strong> · Arrays, Strings &amp; Hashing</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-03.html" data-chapter-slug="day-03"><span><strong>Day 03</strong> · Two Pointers, Sliding Windows &amp; Intervals</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-04.html" data-chapter-slug="day-04"><span><strong>Day 04</strong> · Stacks, Queues, Monotonic Structures &amp; Linked Lists</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-05.html" data-chapter-slug="day-05"><span><strong>Day 05</strong> · Heaps, Sorting, Binary Search &amp; Ordered Maps</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-06.html" data-chapter-slug="day-06"><span><strong>Day 06</strong> · Trees, Tries &amp; Recursion</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-07.html" data-chapter-slug="day-07"><span><strong>Day 07</strong> · Graphs</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-08.html" data-chapter-slug="day-08"><span><strong>Day 08</strong> · Backtracking &amp; Dynamic Programming</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-09.html" data-chapter-slug="day-09"><span><strong>Day 09</strong> · Practical, Product-Flavoured Problems</span><span class="sidebar-check">✓</span></a><a class="sidebar-link active" href="day-10.html" data-chapter-slug="day-10"><span><strong>Day 10</strong> · Mock Interviews &amp; Final Review</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Reference Appendices</div>
+  <a class="sidebar-link " href="appendix-a.html" data-chapter-slug="appendix-a"><span><strong>Appendix A</strong> · Java Collections: Guarantees, Caveats &amp; When to Use Each</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="appendix-b.html" data-chapter-slug="appendix-b"><span><strong>Appendix B</strong> · Recognising Patterns: From Problem Signals to Techniques</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="appendix-c.html" data-chapter-slug="appendix-c"><span><strong>Appendix C</strong> · Java Interview Cheat Sheet</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Resources</div>
+  <a class="sidebar-link" href="code.html"><span>☕ Interactive Code Explorer</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.pdf" target="_blank"><span>📄 Download Book PDF</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.epub"><span>📘 Download Book EPUB</span></a>
+</aside>
+
+  <article class="article-wrap">
+    
+      <div id="video-companion" class="video-companion" data-slug="day-10">
+        <img src="assets/thumbs/day10-ep01.png" alt="Day 10 Video Companion" />
+        <div>
+          <div class="video-companion-kicker">COMPANION VIDEO &amp; CODE · DAY 10</div>
+          <div class="video-companion-title">Mock Interviews &amp; Final Review</div>
+          <div style="font-size:13.5px;color:var(--text-muted)">Realistic 60-minute mock protocol, 3 full worked mocks, 10-problem cold re-solve list &amp; Day-Of checklist.</div>
+          <div class="video-companion-actions">
+            <a class="pill-btn secondary" href="code.html?day=day10">☕ Browse 3 Day 10 Java Files</a>
+          </div>
+        </div>
+      </div>
+    <div class="prose">
+      <h1 id="day-10-mock-interviews-and-final-review">Day 10 — Mock
+Interviews and Final Review</h1>
+<p>The problem-solving round is a single sixty-minute coding exercise.
+You are given a practical prompt with several requirements, you write
+the solution in a shared editor while talking through your thinking, and
+you are expected to finish with code that is complete and correct even
+though nobody will run it. Along the way, and especially near the end,
+the interviewer may ask you to justify a standard data structure or
+algorithm you used: why a <code>HashMap</code> lookup is constant time
+on average, what adding to a heap costs, whether the sort you called is
+stable. The answer they want is the guarantee, the caveat and the reason
+for your choice, not the library’s internals. The earlier chapters of
+this course have given you the ideas and the Java to answer all of that.
+What they cannot give you by themselves is the experience of doing it
+all at once, against a clock, out loud, with no compiler to catch
+you.</p>
+<p>That is what this chapter is for. It is built around three full mock
+interviews, each a realistic prompt of the kind the round uses, with
+notes for a partner who plays the interviewer and a reference solution
+written up the way a strong candidate would reason through it. Around
+the mocks sit the things that make them useful: a protocol for running a
+mock so that it actually resembles the round, a way of scoring yourself
+afterwards so that each mock teaches you something specific, a short
+list of earlier problems to re-solve cold, and a final review that pulls
+the whole course together by theme. The chapter ends with a checklist
+for the day itself.</p>
+<p>A sensible way to spend the day, which takes about four hours, is
+this. Run Mock 1 strictly for sixty minutes, then spend twenty-five
+minutes scoring it and comparing your work with the reference, and write
+down three specific things to do differently. Run Mock 2 with those
+three fixes in mind, and score it the same way. Then either run Mock 3
+as a forty-five-minute sprint, or, if the first two mocks exposed a
+particular weakness, use that time to re-solve two problems from the
+re-solve list cold. Finish by reading the final review and the day-of
+checklist, and then stop. Do not learn anything new tonight; a night’s
+sleep does more for your performance tomorrow than one more problem.</p>
+<p>Complete runnable versions of all the code in this chapter, including
+the reference solutions to each mock, are in the
+<a href="code.html?day=day10" title="Browse day10 Java files"><code>code/day10/</code></a> folder.</p>
+<hr />
+<h2 id="how-to-run-a-mock-so-that-it-teaches-you-something">1. How to
+run a mock so that it teaches you something</h2>
+<p>A mock interview is only worth the hour it costs if it reproduces the
+pressures of the real round. Solving the same problem at your desk, with
+an IDE, in silence, and with the freedom to peek at the answer,
+exercises a different skill: you would be practising problem solving,
+which you already know how to do, rather than problem solving under the
+specific constraints of the interview, which is the thing that goes
+wrong on the day. Each condition below exists to reinstate one of those
+constraints.</p>
+<h3 id="the-conditions-and-why-each-one-matters">The conditions, and why
+each one matters</h3>
+<p><strong>Use a plain editor, and do not run the code.</strong> The
+real round is conducted in a browser-based editor with no autocomplete
+worth relying on and, by design, no expectation that you will execute
+anything. At work you lean on the compiler and the test run far more
+than you notice: you type <code>map.get</code> and let the IDE remind
+you of the signature, you write a loop and run it to see whether the
+boundary is right. In the round, correctness has to be established by
+reasoning, and the only way to get practice at that is to deny yourself
+the alternatives. Use a bare text editor, or HackerRank’s own editor,
+with no AI assistant, and do not run the code even when you think you
+are finished. The discipline of not running it is precisely what forces
+you to hand-trace, which is the habit the round rewards.</p>
+<p><strong>Talk out loud the whole time, and record yourself.</strong>
+The interviewer cannot grade reasoning they cannot hear. Candidates who
+think well but silently are routinely scored below candidates who think
+a little less well but narrate, because the silent candidate’s approach,
+trade-offs and self-corrections are invisible. Talking while coding is a
+skill, and it degrades under pressure in two characteristic ways: long
+silences while you are stuck, and rambling while you are unsure. Record
+the mock on your phone. Listening back to even five minutes of it is the
+fastest way to find both, because you will hear exactly where you went
+quiet and exactly where you talked in circles.</p>
+<p><strong>Read the prompt as if you had never seen it.</strong> The
+reference solutions in this chapter are folded inside collapsible blocks
+so that you can read a prompt without seeing its answer. Keep it that
+way. If you skim ahead, you rob the mock of the part that matters most:
+the first ten minutes of understanding an unfamiliar prompt, choosing an
+approach, and committing to it.</p>
+<p><strong>Write the requirements block first.</strong> Before any code,
+type the prompt’s requirements into the editor as a numbered comment,
+one requirement per line (R1, R2, …), and beneath it the assumptions you
+have made about anything the prompt left open (A1, A2, …), such as
+“unknown ids are ignored” or “timestamps never decrease”. This block
+does three jobs. It forces you to read every sentence of the prompt
+carefully, which is where requirements hide. It gives the interviewer
+something concrete to correct early, when a misunderstanding costs one
+sentence rather than twenty minutes. And at the end it becomes a
+checklist: you tick each requirement off against your code before
+declaring yourself done. The round explicitly asks for a complete
+solution, and the single most common way to lose that is to forget a
+requirement that was mentioned once, in passing.</p>
+<p><strong>If you can, have someone play the interviewer.</strong> Each
+mock comes with a block of interviewer notes: the answers to give if you
+ask clarifying questions, the signals a real interviewer would be
+watching for, and the follow-up questions to push on once you have a
+working solution. A partner holding those notes makes the mock much more
+realistic, because you have to ask your questions rather than assume,
+and you have to respond to follow-ups you did not choose. If you are
+practising alone, read the notes only after the mock.</p>
+<h3 id="pacing-where-you-should-be-on-the-clock">Pacing: where you
+should be on the clock</h3>
+<p>Sixty minutes is less time than it feels at the start and more than
+it feels in the middle. The most reliable way to finish is to aim for a
+complete, straightforward first version of the solution by about minute
+forty-five, leaving the last quarter of an hour for checking, improving
+and discussion. Working backwards from that, a well-paced mock hits
+roughly these milestones:</p>
+<ul>
+<li><strong>By 8 minutes:</strong> the requirements and assumptions are
+typed, and you have worked the prompt’s example by hand so you know what
+the answer should be.</li>
+<li><strong>By 15 minutes:</strong> you have stated your approach and
+its cost out loud, and typed the data types and method signatures.</li>
+<li><strong>By 40 to 45 minutes:</strong> every requirement is
+implemented in a first version (v1), even if some parts are naive.</li>
+<li><strong>By 50 minutes:</strong> you have traced the example through
+the code you actually wrote, not the code you meant to write, and
+checked the edge cases.</li>
+<li><strong>By 60 minutes:</strong> you have discussed the optimisation
+or follow-up the interviewer raised, and recapped the complexity.</li>
+</ul>
+<p>The reason v1 must come first is that the round weighs completeness
+very heavily. A simple solution that satisfies every requirement is a
+pass; an elegant solution that satisfies four of five is a correctness
+failure. If at minute thirty you are behind, say so out loud and cut
+scope deliberately (“I’ll handle invalid input with a TODO and come back
+to it”), rather than letting the clock cut it for you.</p>
+<h3 id="scoring-yourself-afterwards">Scoring yourself afterwards</h3>
+<p>A mock that you do not review is mostly wasted, because the purpose
+is to find the two or three habits that will cost you on the day and to
+change them before tomorrow. Score each mock on the same five dimensions
+an interviewer is judging. <strong>Problem approach</strong> is whether
+you restated the problem, asked the questions that mattered, worked an
+example, and moved from a baseline to a better solution by naming the
+bottleneck. <strong>Data-structure choice</strong> is whether you picked
+your structures because of the operations they needed to support and
+their costs, and whether you could state their guarantees and caveats
+and say why you preferred them to the alternatives.
+<strong>Communication</strong> is whether the interviewer could follow
+your thinking throughout: no silences over a minute, decisions narrated,
+and a check-in at each milestone. <strong>Correctness and
+completeness</strong> is whether every requirement is implemented, the
+example has been traced by hand, and the edge cases are handled.
+<strong>Code quality</strong> is whether the code is readable at a
+glance: clear names, small helpers, types that model the domain, and
+invariants stated in comments.</p>
+<p>Score each from 1 to 4 (1 is a clear miss, 2 is weak, 3 is solid, 4
+is strong), then compare your code with the reference solution and count
+the bugs you found with your own trace against the ones you only found
+by reading the reference. The second number is the one that tells you
+how much to trust your hand-tracing. Finally, write down three concrete
+fixes for the next mock. Copy this sheet for each attempt:</p>
+<pre class="text"><code>Mock #__   Date ____   Finished v1 at mm:ss ____
+
+Problem approach         [ ]  restated? asked clarifying Qs? worked an example? baseline -&gt; optimal?
+Data-structure choice    [ ]  justified by operations and costs? caveats and alternatives named?
+Communication            [ ]  silent stretches &gt; 60 s? narrated decisions? checked in at milestones?
+Correctness/completeness [ ]  all R ticked? example hand-traced? edge cases?
+Code quality             [ ]  names, small helpers, domain records, invariants stated?
+
+Bugs found by my own trace: ___     Bugs I only found in the reference: ___
+Three fixes for next time:
+ 1.
+ 2.
+ 3.</code></pre>
+<p>As a rough calibration, a performance that would earn a “hire” is
+mostly 3s, with no 1 in correctness and completeness. A single weak
+dimension can be carried by strong ones elsewhere; a missing requirement
+usually cannot.</p>
+<hr />
+<h2 id="three-mock-interviews">2. Three mock interviews</h2>
+<p>Each mock below has the same layout. The prompt and its example are
+shown in full: that is all you should read before starting the clock.
+Beneath it are two collapsed blocks. The interviewer notes are for your
+partner, or for you after the mock. The reference solution is written as
+the reasoning of a strong candidate: what the first version looks like
+and why, where its cost lies, how the improved version removes that
+cost, the code, a walk through how it works, a trace of the example, the
+cost, and a discussion of the follow-up questions. Read it only after
+your attempt, and read it for the reasoning, not just the code.</p>
+<p>The three prompts are chosen to exercise different parts of the
+course. The first is a stateful service whose hard part is keeping
+several ordered indexes consistent as items change. The second is a
+small search ranker whose hard part is recognising that the obvious scan
+should be inverted. The third is an interval problem whose hard part is
+a single, easily missed observation about overlapping data.</p>
+<h3 id="mock-1-teammate-inbox-with-priority-and-snooze-60-minutes">Mock
+1 — Teammate inbox with priority and snooze (60 minutes)</h3>
+<blockquote>
+<p>Support teammates work from an inbox of conversations assigned to
+them. Implement an <code>Inbox</code> with:</p>
+<ol type="1">
+<li><code>upsert(conversationId, assignee, priority, waitingSince)</code>:
+add a conversation, or update an existing one (which may reassign it).
+<code>priority</code> is a boolean. <code>waitingSince</code> is the
+epoch second since which the customer has been waiting.</li>
+<li><code>close(conversationId)</code>: remove it from all inboxes.</li>
+<li><code>snooze(conversationId, until)</code>: hide the conversation
+until time <code>until</code>. It reappears automatically once
+<code>now &gt;= until</code>.</li>
+<li><code>inbox(assignee, now, limit)</code>: return up to
+<code>limit</code> conversation ids visible to <code>assignee</code> at
+time <code>now</code>. Priority conversations come first, then those
+waiting longest, and remaining ties are broken by id.</li>
+</ol>
+<p>Example:</p>
+<pre><code>upsert(c1, alice, false, 100); upsert(c2, alice, true, 300); upsert(c3, alice, false, 50); upsert(c4, bob, true, 10)
+inbox(alice, 400, 10) -&gt; [c2, c3, c1]
+snooze(c2, 1000)
+inbox(alice, 500, 10) -&gt; [c3, c1]
+inbox(alice, 500, 1)  -&gt; [c3]
+upsert(c3, bob, false, 50)          // reassign
+inbox(bob, 600, 10)   -&gt; [c4, c3]
+inbox(alice, 1000, 10) -&gt; [c2, c1]
+inbox(zed, 1001, 10)   -&gt; []        // unknown assignee</code></pre>
+<p>Assume inboxes are read frequently, so aim for efficient
+<code>inbox()</code> calls once your first version works.</p>
+</blockquote>
+<details class="fold"><summary>Interviewer notes (for a partner playing interviewer, or read after the mock)</summary><div class="fold-body">
+<p>Clarifications to give if the candidate asks:</p>
+<ul>
+<li>Unknown ids in <code>close</code> and <code>snooze</code> are a
+no-op.</li>
+<li>An <code>upsert</code> of an existing conversation keeps its
+snooze.</li>
+<li><code>now</code> never decreases from one call to the next.</li>
+<li>The inbox is single-threaded.</li>
+<li>There can be up to about 10⁵ conversations, and inboxes are read far
+more often than they are written.</li>
+</ul>
+<p>Signals to watch for:</p>
+<ul>
+<li>Is the ordering expressed as a single comparator that ends with a
+tie-break on id?</li>
+<li>Does the candidate notice that <code>upsert</code> can change a
+conversation’s sort key, and handle that by removing the old entry
+before inserting the new one?</li>
+<li>Is snooze handled without rescanning every conversation on every
+read?</li>
+<li>Is the example traced by hand through the code?</li>
+</ul>
+<p>Follow-ups to push on once v1 works:</p>
+<ol type="1">
+<li>“Make <code>inbox()</code> faster than sorting on every call.”</li>
+<li>“What breaks if <code>now</code> can go backwards?”</li>
+<li>“How would you page through results with <code>limit</code> and a
+cursor?”</li>
+<li>“What changes if this is accessed concurrently?”</li>
+</ol>
+</div></details>
+<details class="fold"><summary>Reference solution (open only after your attempt)</summary><div class="fold-body">
+<p><strong>Pinning down the requirements.</strong> A strong start types
+the four operations as requirements and the answers to the obvious
+questions as assumptions. The ordering rule deserves to be written out
+precisely, because it is the heart of the problem: priority
+conversations first, then the longest-waiting (which means the
+<em>smallest</em> <code>waitingSince</code>), then id. Two assumptions
+change the design and are worth asking about explicitly: whether an
+update keeps an existing snooze (it does), and whether time can go
+backwards (it cannot).</p>
+<pre class="text"><code>R1 upsert add/update (may reassign)   R2 close   R3 snooze until t (auto-wake at now &gt;= until)
+R4 inbox(assignee, now, limit): priority DESC, waitingSince ASC, id ASC
+A1 unknown id -&gt; no-op   A2 upsert preserves snooze   A3 now non-decreasing   A4 single-threaded</code></pre>
+<p><strong>Thinking it through.</strong> The obvious first version keeps
+every open conversation in one <code>HashMap</code> from id to its
+details. <code>upsert</code>, <code>close</code> and <code>snooze</code>
+are then single map operations. To answer <code>inbox</code>, we walk
+the whole map, keep the conversations that belong to the assignee and
+are not snoozed at <code>now</code>, sort them by the ordering rule, and
+return the first <code>limit</code> ids. This is plainly correct, which
+is exactly why it should be written first: it implements every
+requirement in a few minutes, and it gives us something to trace. Its
+cost is the problem. Every read scans all n conversations and sorts the
+assignee’s share, which is O(n log n) per <code>inbox</code> call, and
+the prompt tells us reads dominate.</p>
+<p>What the read really wants is for each assignee’s visible
+conversations to be kept already in inbox order, so that answering is
+just reading off the first <code>limit</code> of them. That calls for an
+ordered collection per assignee, and the choice between Java’s two
+candidates is worth saying out loud. A <code>PriorityQueue</code> gives
+cheap access to the single best element, but it cannot hand us the first
+<code>limit</code> elements in order without removing them, and it
+removes an arbitrary element (needed when a conversation is closed or
+reassigned) in O(n). A <code>TreeSet</code>, which is a balanced binary
+search tree, keeps all its elements in sorted order, so an in-order walk
+yields them best-first, and it adds and removes any element in O(log n).
+So each assignee gets a <code>TreeSet</code> of visible conversations
+ordered by the inbox comparator.</p>
+<p>Snooze adds a twist: a snoozed conversation must leave its assignee’s
+set and come back by itself once <code>now</code> reaches
+<code>until</code>. We cannot afford to check every snoozed conversation
+on every read, but we do not need to. If we keep the snoozed
+conversations in a second <code>TreeSet</code> ordered by wake-up time,
+the ones due to wake are exactly those at the front of that set. On each
+read we pop from the front while the earliest wake-up time is at or
+before <code>now</code>, and move each popped conversation into its
+assignee’s set. This “eager waking” is valid only because time never
+goes backwards (A3): once a conversation has been woken at time 1000, no
+later call can ask about time 900 and expect it to be hidden again.</p>
+<p>One subtlety decides whether this version is correct or quietly
+corrupt. A <code>TreeSet</code> finds an element by comparing it with
+the elements already stored, using the comparator. If we changed a
+stored conversation’s priority or <code>waitingSince</code> in place,
+the tree would still hold it in the position that matched its
+<em>old</em> key, and a later <code>remove</code> would search in the
+wrong place and fail to find it. The rule is therefore: never mutate a
+key while it is inside an ordered collection. We make each conversation
+an immutable snapshot, and every change becomes three steps: detach the
+stored snapshot from every index, build a new snapshot with the changed
+fields, and attach the new one.</p>
+<p><strong>The code.</strong> First the shared model. Look at how the
+comparator is built, and at where <code>reversed()</code> sits.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Immutable snapshot of a conversation<span class="co">. </span>Immutable <span class="co">=&gt;</span> safe inside a TreeSet<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Conversation</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="bu">String</span> assignee<span class="op">,</span> <span class="dt">boolean</span> priority<span class="op">,</span> <span class="dt">long</span> waitingSince<span class="op">,</span> <span class="dt">long</span> snoozedUntil<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span> <span class="fu">isSnoozedAt</span><span class="op">(</span><span class="dt">long</span> now<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> snoozedUntil <span class="op">&gt;</span> now<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> R4 order<span class="co">:</span> priority first<span class="co">,</span> then longest<span class="co">-</span>waiting first<span class="co">,</span> then id <span class="co">(</span>total order <span class="co">=&gt;</span> deterministic<span class="co">). */</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="bu">Comparator</span><span class="op">&lt;</span>Conversation<span class="op">&gt;</span> INBOX_ORDER <span class="op">=</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparing</span><span class="op">(</span>Conversation<span class="op">::</span>priority<span class="op">).</span><span class="fu">reversed</span><span class="op">()</span>        <span class="co">// true before false</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">thenComparingLong</span><span class="op">(</span>Conversation<span class="op">::</span>waitingSince<span class="op">)</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">thenComparing</span><span class="op">(</span>Conversation<span class="op">::</span>id<span class="op">);</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> Inbox <span class="op">{</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">upsert</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="bu">String</span> assignee<span class="op">,</span> <span class="dt">boolean</span> priority<span class="op">,</span> <span class="dt">long</span> waitingSince<span class="op">);</span> <span class="co">// R1 (may reassign)</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">close</span><span class="op">(</span><span class="bu">String</span> id<span class="op">);</span>                                                       <span class="co">// R2</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">snooze</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="dt">long</span> until<span class="op">);</span>                                          <span class="co">// R3</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">inbox</span><span class="op">(</span><span class="bu">String</span> assignee<span class="op">,</span> <span class="dt">long</span> now<span class="op">,</span> <span class="dt">int</span> limit<span class="op">);</span>                    <span class="co">// R4</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>A Java <code>record</code> is immutable, which is what makes it safe
+to store in a <code>TreeSet</code>. The comparator orders by
+<code>priority</code> first. Booleans sort <code>false</code> before
+<code>true</code> naturally, so we reverse that one comparison to put
+priority conversations first. The placement of <code>reversed()</code>
+matters: it reverses everything built so far, so it must come
+immediately after the priority comparison and before the other keys are
+chained on; placed at the end, it would also reverse the waiting-time
+and id order. Then comes <code>waitingSince</code> ascending (oldest
+first), and finally <code>id</code>. That last key makes the order
+<em>total</em>: no two distinct conversations ever compare as equal.
+Without it, a <code>TreeSet</code> would treat two different
+conversations with the same priority and waiting time as duplicates and
+silently drop one of them.</p>
+<p>The first version is the one described above, a map plus
+filter-and-sort on every read:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> v1<span class="co">:</span> one map<span class="co">,</span> filter <span class="co">+</span> sort on read<span class="co">. </span>O<span class="co">(</span>n log n<span class="co">)</span> per inbox<span class="co">()</span> call<span class="co">.</span> Correct and obvious<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="kw">class</span> SimpleInbox <span class="kw">implements</span> Inbox <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> Conversation<span class="op">&gt;</span> open <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">upsert</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="bu">String</span> assignee<span class="op">,</span> <span class="dt">boolean</span> priority<span class="op">,</span> <span class="dt">long</span> waitingSince<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        Conversation old <span class="op">=</span> open<span class="op">.</span><span class="fu">get</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">long</span> snoozedUntil <span class="op">=</span> old <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="bu">Long</span><span class="op">.</span><span class="fu">MIN_VALUE</span> <span class="op">:</span> old<span class="op">.</span><span class="fu">snoozedUntil</span><span class="op">();</span>   <span class="co">// A2: keep snooze</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        open<span class="op">.</span><span class="fu">put</span><span class="op">(</span>id<span class="op">,</span> <span class="kw">new</span> <span class="fu">Conversation</span><span class="op">(</span>id<span class="op">,</span> assignee<span class="op">,</span> priority<span class="op">,</span> waitingSince<span class="op">,</span> snoozedUntil<span class="op">));</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">close</span><span class="op">(</span><span class="bu">String</span> id<span class="op">)</span> <span class="op">{</span> open<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>id<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">snooze</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="dt">long</span> until<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        Conversation c <span class="op">=</span> open<span class="op">.</span><span class="fu">get</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>c <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span><span class="op">;</span>                                                    <span class="co">// A1: no-op</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        open<span class="op">.</span><span class="fu">put</span><span class="op">(</span>id<span class="op">,</span> <span class="kw">new</span> <span class="fu">Conversation</span><span class="op">(</span>c<span class="op">.</span><span class="fu">id</span><span class="op">(),</span> c<span class="op">.</span><span class="fu">assignee</span><span class="op">(),</span> c<span class="op">.</span><span class="fu">priority</span><span class="op">(),</span> c<span class="op">.</span><span class="fu">waitingSince</span><span class="op">(),</span> until<span class="op">));</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">inbox</span><span class="op">(</span><span class="bu">String</span> assignee<span class="op">,</span> <span class="dt">long</span> now<span class="op">,</span> <span class="dt">int</span> limit<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span>Conversation<span class="op">&gt;</span> visible <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span>Conversation c <span class="op">:</span> open<span class="op">.</span><span class="fu">values</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>c<span class="op">.</span><span class="fu">assignee</span><span class="op">().</span><span class="fu">equals</span><span class="op">(</span>assignee<span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>c<span class="op">.</span><span class="fu">isSnoozedAt</span><span class="op">(</span>now<span class="op">))</span> visible<span class="op">.</span><span class="fu">add</span><span class="op">(</span>c<span class="op">);</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        visible<span class="op">.</span><span class="fu">sort</span><span class="op">(</span>INBOX_ORDER<span class="op">);</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> ids <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span><span class="op">(</span>limit<span class="op">,</span> visible<span class="op">.</span><span class="fu">size</span><span class="op">());</span> i<span class="op">++)</span> ids<span class="op">.</span><span class="fu">add</span><span class="op">(</span>visible<span class="op">.</span><span class="fu">get</span><span class="op">(</span>i<span class="op">).</span><span class="fu">id</span><span class="op">());</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ids<span class="op">;</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The only line in it that needs care is the one in <code>upsert</code>
+that copies the old <code>snoozedUntil</code> across, which implements
+A2. A conversation that has never been snoozed uses
+<code>Long.MIN_VALUE</code>, which is never greater than any
+<code>now</code>, so it always counts as visible.</p>
+<p>The improved version keeps the same interface and replaces the
+internals:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> v2<span class="co">:</span> per<span class="co">-</span>assignee TreeSet of visible conversations <span class="co">+</span> one TreeSet of snoozes ordered by wake time<span class="co">.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> inbox<span class="co">()</span> <span class="co">=</span> wake everything due <span class="co">(</span>amortised O<span class="co">(</span>log n<span class="co">)</span> each<span class="co">)</span> <span class="co">+</span> read the first <span class="co">`</span>limit<span class="co">`</span> in order<span class="co">.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> Assumes <span class="co">`</span>now<span class="co">`</span> never decreases across calls <span class="co">(</span>A3<span class="co">),</span> which is what makes eager waking valid<span class="co">.</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a> <span class="co">*/</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="kw">class</span> IndexedInbox <span class="kw">implements</span> Inbox <span class="op">{</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> Conversation<span class="op">&gt;</span> byId <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">TreeSet</span><span class="op">&lt;</span>Conversation<span class="op">&gt;&gt;</span> visibleByAssignee <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">TreeSet</span><span class="op">&lt;</span>Conversation<span class="op">&gt;</span> snoozed <span class="op">=</span> <span class="kw">new</span> <span class="bu">TreeSet</span><span class="op">&lt;&gt;(</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            <span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingLong</span><span class="op">(</span>Conversation<span class="op">::</span>snoozedUntil<span class="op">).</span><span class="fu">thenComparing</span><span class="op">(</span>Conversation<span class="op">::</span>id<span class="op">));</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">long</span> lastNow <span class="op">=</span> <span class="bu">Long</span><span class="op">.</span><span class="fu">MIN_VALUE</span><span class="op">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">upsert</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="bu">String</span> assignee<span class="op">,</span> <span class="dt">boolean</span> priority<span class="op">,</span> <span class="dt">long</span> waitingSince<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        Conversation old <span class="op">=</span> <span class="fu">detach</span><span class="op">(</span>id<span class="op">);</span>                              <span class="co">// remove BEFORE changing keys</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">long</span> snoozedUntil <span class="op">=</span> old <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="bu">Long</span><span class="op">.</span><span class="fu">MIN_VALUE</span> <span class="op">:</span> old<span class="op">.</span><span class="fu">snoozedUntil</span><span class="op">();</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">attach</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Conversation</span><span class="op">(</span>id<span class="op">,</span> assignee<span class="op">,</span> priority<span class="op">,</span> waitingSince<span class="op">,</span> snoozedUntil<span class="op">));</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">close</span><span class="op">(</span><span class="bu">String</span> id<span class="op">)</span> <span class="op">{</span> <span class="fu">detach</span><span class="op">(</span>id<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">snooze</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="dt">long</span> until<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        Conversation c <span class="op">=</span> <span class="fu">detach</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>c <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        <span class="fu">attach</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Conversation</span><span class="op">(</span>c<span class="op">.</span><span class="fu">id</span><span class="op">(),</span> c<span class="op">.</span><span class="fu">assignee</span><span class="op">(),</span> c<span class="op">.</span><span class="fu">priority</span><span class="op">(),</span> c<span class="op">.</span><span class="fu">waitingSince</span><span class="op">(),</span> until<span class="op">));</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">inbox</span><span class="op">(</span><span class="bu">String</span> assignee<span class="op">,</span> <span class="dt">long</span> now<span class="op">,</span> <span class="dt">int</span> limit<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>        <span class="fu">wakeDue</span><span class="op">(</span>now<span class="op">);</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> ids <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">TreeSet</span><span class="op">&lt;</span>Conversation<span class="op">&gt;</span> visible <span class="op">=</span> visibleByAssignee<span class="op">.</span><span class="fu">get</span><span class="op">(</span>assignee<span class="op">);</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>visible <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span> ids<span class="op">;</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span>Conversation c <span class="op">:</span> visible<span class="op">)</span> <span class="op">{</span>                            <span class="co">// in-order walk: sorted</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>ids<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">==</span> limit<span class="op">)</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>            ids<span class="op">.</span><span class="fu">add</span><span class="op">(</span>c<span class="op">.</span><span class="fu">id</span><span class="op">());</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ids<span class="op">;</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ---- invariants: every conversation in byId is in EXACTLY one of</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    <span class="co">//      snoozed (if snoozedUntil &gt; lastNow) or visibleByAssignee.get(assignee) (otherwise).</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">wakeDue</span><span class="op">(</span><span class="dt">long</span> now<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>        lastNow <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span><span class="op">(</span>lastNow<span class="op">,</span> now<span class="op">);</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(!</span>snoozed<span class="op">.</span><span class="fu">isEmpty</span><span class="op">()</span> <span class="op">&amp;&amp;</span> snoozed<span class="op">.</span><span class="fu">first</span><span class="op">().</span><span class="fu">snoozedUntil</span><span class="op">()</span> <span class="op">&lt;=</span> lastNow<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>            Conversation c <span class="op">=</span> snoozed<span class="op">.</span><span class="fu">pollFirst</span><span class="op">();</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>            visibleByAssignee<span class="op">.</span><span class="fu">computeIfAbsent</span><span class="op">(</span>c<span class="op">.</span><span class="fu">assignee</span><span class="op">(),</span> a <span class="op">-&gt;</span> <span class="kw">new</span> <span class="bu">TreeSet</span><span class="op">&lt;&gt;(</span>INBOX_ORDER<span class="op">)).</span><span class="fu">add</span><span class="op">(</span>c<span class="op">);</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">attach</span><span class="op">(</span>Conversation c<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>        byId<span class="op">.</span><span class="fu">put</span><span class="op">(</span>c<span class="op">.</span><span class="fu">id</span><span class="op">(),</span> c<span class="op">);</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>c<span class="op">.</span><span class="fu">isSnoozedAt</span><span class="op">(</span>lastNow<span class="op">))</span> snoozed<span class="op">.</span><span class="fu">add</span><span class="op">(</span>c<span class="op">);</span></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> visibleByAssignee<span class="op">.</span><span class="fu">computeIfAbsent</span><span class="op">(</span>c<span class="op">.</span><span class="fu">assignee</span><span class="op">(),</span> a <span class="op">-&gt;</span> <span class="kw">new</span> <span class="bu">TreeSet</span><span class="op">&lt;&gt;(</span>INBOX_ORDER<span class="op">)).</span><span class="fu">add</span><span class="op">(</span>c<span class="op">);</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    <span class="co">/**</span> Removes c from every index using the EXACT stored snapshot <span class="co">(</span>TreeSet finds by comparator<span class="co">). */</span></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> Conversation <span class="fu">detach</span><span class="op">(</span><span class="bu">String</span> id<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>        Conversation c <span class="op">=</span> byId<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>c <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span>snoozed<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>c<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>            <span class="bu">TreeSet</span><span class="op">&lt;</span>Conversation<span class="op">&gt;</span> set <span class="op">=</span> visibleByAssignee<span class="op">.</span><span class="fu">get</span><span class="op">(</span>c<span class="op">.</span><span class="fu">assignee</span><span class="op">());</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>            set<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>c<span class="op">);</span></span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>set<span class="op">.</span><span class="fu">isEmpty</span><span class="op">())</span> visibleByAssignee<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>c<span class="op">.</span><span class="fu">assignee</span><span class="op">());</span></span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> c<span class="op">;</span></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>How the code works.</strong> <code>IndexedInbox</code> holds
+three structures: <code>byId</code>, the map from id to the current
+snapshot; <code>visibleByAssignee</code>, one <code>TreeSet</code> per
+assignee in inbox order; and <code>snoozed</code>, a single
+<code>TreeSet</code> ordered by wake-up time, with id as the tie-break
+so that two conversations waking at the same moment are both kept. It
+also remembers <code>lastNow</code>, the latest time any read has seen.
+The invariant, written as a comment in the code, is that every open
+conversation is in exactly one of two places: in <code>snoozed</code> if
+its wake-up time is still in the future relative to
+<code>lastNow</code>, and in its assignee’s visible set otherwise.</p>
+<p><code>attach</code> and <code>detach</code> are the only methods that
+touch the indexes, and every public mutation is built from them, which
+is what keeps the invariant easy to trust. <code>attach</code> records
+the snapshot in <code>byId</code> and then places it in whichever of the
+two sets the invariant requires. <code>detach</code> removes the
+<em>exact stored snapshot</em>, the one the tree was built with, so the
+tree can find it. It tries <code>snoozed</code> first; if the
+conversation was not there, it must be in its assignee’s visible set,
+and it removes the assignee’s set entirely once it becomes empty.
+<code>upsert</code> detaches the old snapshot before building the new
+one, copies across its snooze time, and attaches. <code>snooze</code>
+does the same with a new wake-up time. <code>close</code> just
+detaches.</p>
+<p><code>inbox</code> first calls <code>wakeDue</code>, which advances
+<code>lastNow</code> and pops every conversation whose wake-up time has
+arrived from the front of <code>snoozed</code> into its assignee’s
+visible set. Then it walks the assignee’s set in order, which a
+<code>TreeSet</code> iterator does best-first, and stops after
+<code>limit</code> ids. An assignee with no set at all gets an empty
+list.</p>
+<p>Here is the prompt’s example traced through v2. Until the first read,
+<code>lastNow</code> is <code>Long.MIN_VALUE</code>, so nothing counts
+as snoozed.</p>
+<pre class="text"><code>upsert c1(a,F,100) c2(a,T,300) c3(a,F,50) c4(b,T,10)   lastNow=MIN -&gt; all visible
+  visible[alice] = {c2(T,300), c3(F,50), c1(F,100)}   visible[bob] = {c4}
+inbox(alice,400) : wake nothing -&gt; [c2, c3, c1]                           OK
+snooze(c2,1000)  : detach c2 from visible[alice]; attach: 1000 &gt; 400 -&gt; snoozed = {c2@1000}
+inbox(alice,500) : 1000 &gt; 500, nothing wakes -&gt; [c3, c1]                  OK
+upsert(c3,bob,F,50): detach c3 (alice), attach to visible[bob] = {c4(T,10), c3(F,50)}
+inbox(bob,600)   : -&gt; [c4, c3]                                           OK
+inbox(alice,1000): 1000 &lt;= 1000 -&gt; wake c2 into visible[alice] = {c2, c1} -&gt; [c2, c1]  OK</code></pre>
+<p>Notice the boundary on the last line: the prompt says the
+conversation reappears once <code>now &gt;= until</code>, so the loop in
+<code>wakeDue</code> wakes it when
+<code>snoozedUntil &lt;= lastNow</code>, and at exactly 1000 it is
+visible again.</p>
+<p><strong>Cost.</strong> In v1, <code>upsert</code>, <code>close</code>
+and <code>snooze</code> are O(1) expected, because each is one or two
+hash-map operations, and <code>inbox</code> is O(n log n), because it
+scans every conversation and sorts the matching ones. In v2 the three
+mutations become O(log n), because each does a constant number of
+<code>TreeSet</code> insertions and removals. <code>inbox</code> becomes
+O(w log n + limit), where w is the number of conversations woken by that
+call: each woken conversation costs one removal and one insertion, and
+the walk costs one step per returned id. Each conversation is woken at
+most once per snooze, so over a whole session the waking cost is paid
+for by the snoozes that caused it. Both versions use O(n) space; v2
+stores each snapshot in two structures rather than one.</p>
+<p><strong>The follow-ups.</strong> If <code>now</code> could go
+backwards, eager waking would be wrong, because a conversation woken at
+time 1000 would have to be re-hidden for a read at time 900. There are
+two honest answers: reject a decreasing <code>now</code> with an
+<code>IllegalArgumentException</code>, or stop waking eagerly and
+instead keep snoozed conversations in the assignee’s set, skipping any
+with <code>snoozedUntil &gt; now</code> while walking. The second is
+always correct but pays for every skipped item on every read.</p>
+<p>Paging falls out of the total order. Return the last conversation
+snapshot of a page as the cursor, and continue the next page from
+<code>visible.tailSet(cursor, false)</code>, which is the part of the
+set strictly after the cursor. Because no two conversations compare as
+equal, the cursor identifies a unique position and no item is repeated
+or skipped between pages.</p>
+<p>For concurrency, the simplest correct answer is a single lock around
+each public method. The reason a concurrent collection is not enough on
+its own is that <code>detach</code> and <code>attach</code> update three
+structures that must agree with one another, and a
+<code>ConcurrentSkipListSet</code> makes each individual set thread-safe
+but does nothing to make a change across all three atomic. If one lock
+becomes a bottleneck, the next steps are a lock per assignee (with care,
+because the snooze set is shared across assignees), or a single writer
+thread that applies changes from a queue.</p>
+<p>A natural extension is unassigned conversations. The cheapest way to
+support them is a sentinel assignee such as
+<code>"__unassigned__"</code>, which leaves the data structures
+unchanged.</p>
+<p><strong>Common misses.</strong> Candidates most often forget that
+<code>upsert</code> must keep an existing snooze. They reach for a
+<code>PriorityQueue</code> for the inbox, which cannot return the first
+<code>limit</code> elements in order without destroying itself and
+cannot remove a closed conversation efficiently. They leave the id
+tie-break out of the comparator, so conversations with equal priority
+and waiting time vanish from the <code>TreeSet</code> without any error.
+And they update a stored snapshot in place instead of detaching it
+first, which leaves the tree unable to find it later.</p>
+</div></details>
+<h3
+id="mock-2-suggest-help-center-articles-for-a-customer-message-60-minutes">Mock
+2 — Suggest help-center articles for a customer message (60
+minutes)</h3>
+<p>This mock is a keyword relevance ranker of the kind that feeds
+candidate articles into an answer bot.</p>
+<blockquote>
+<p>Build an <code>ArticleSuggester</code> for a help center:</p>
+<ol type="1">
+<li><code>upsertArticle(id, title, body)</code>: add an article, or
+replace its content.</li>
+<li><code>suggest(message, k)</code>: return the ids of the
+<code>k</code> most relevant articles for a customer message.</li>
+<li><strong>Tokenisation:</strong> lowercase; split on any character
+that is not a letter or digit; ignore these stop words:
+<code>a an the is to of and or in on for my i it how do can you me with</code>.</li>
+<li><strong>Relevance</strong> of an article = the sum over the
+<strong>distinct</strong> terms of the message of <code>tf × idf</code>,
+where
+<ul>
+<li><code>tf</code> = 2 × (occurrences in the title) + 1 × (occurrences
+in the body)</li>
+<li><code>idf = ln(1 + N / df)</code>, where N is the number of articles
+and df is the number of articles containing the term.</li>
+</ul>
+Articles scoring 0 are never suggested. Order by score descending, then
+id ascending.</li>
+<li><code>removeArticle(id)</code>.</li>
+</ol>
+<p>Example:</p>
+<pre><code>1: &quot;Reset your password&quot; / &quot;Go to settings and click reset password.&quot;
+2: &quot;Billing FAQ&quot;         / &quot;Invoices, refunds and your billing password portal.&quot;
+3: &quot;Two-factor login&quot;    / &quot;Set up login codes for your account.&quot;
+suggest(&quot;I can&#39;t reset my password&quot;, 3) -&gt; [1, 2]
+suggest(&quot;login login login&quot;, 5)          -&gt; [3]
+suggest(&quot;password&quot;, 1)                   -&gt; [1]
+suggest(&quot;the and of&quot;, 5)                 -&gt; []      // only stop words</code></pre>
+</blockquote>
+<details class="fold"><summary>Interviewer notes</summary><div class="fold-body">
+<p>Clarifications to give if the candidate asks:</p>
+<ul>
+<li>There are up to about 10⁵ articles.</li>
+<li>Messages are short (under 50 terms).</li>
+<li><code>suggest</code> is called far more often than
+<code>upsertArticle</code>.</li>
+<li>An update must fully replace the old content.</li>
+<li>Single-threaded.</li>
+</ul>
+<p>Signals to watch for:</p>
+<ul>
+<li>Is the tokeniser a separate, reusable helper?</li>
+<li>Are repeated query terms counted once (a <code>Set</code> of query
+terms)?</li>
+<li>Does the candidate recognise that scoring every article per query is
+the bottleneck, and reach for an inverted index?</li>
+<li>Is df kept exact when articles are updated and removed, with no
+stale entries left behind?</li>
+<li>Is top-k done with a heap of size k with the comparator facing the
+right way?</li>
+<li>Does the candidate mention that comparing floating-point scores for
+exact ties is fragile?</li>
+</ul>
+<p>Follow-ups to push on:</p>
+<ol type="1">
+<li>“Make <code>suggest</code> fast.”</li>
+<li>“What happens when an article is updated?”</li>
+<li>“Support prefix matches (‘pass’ → ‘password’).”</li>
+<li>“How would you evaluate whether this ranking is any good?”</li>
+</ol>
+</div></details>
+<details class="fold"><summary>Reference solution (open only after your attempt)</summary><div class="fold-body">
+<p><strong>Thinking it through.</strong> The prompt defines relevance
+precisely, so the first task is simply to implement the definition
+faithfully, and the pieces that do not depend on how articles are stored
+should be written first as small pure functions: a tokeniser, and a
+function that turns a title and body into a weighted term-frequency map.
+They are easy to get right, easy to trace, and both versions of the
+solution will share them.</p>
+<p>The two numbers in the formula pull in different directions, and it
+is worth saying why before coding. The term frequency tf rewards an
+article for mentioning the term often, and doubly for mentioning it in
+the title. The inverse document frequency idf rewards terms that are
+<em>rare</em> across the collection: a term that appears in every
+article tells us nothing about which one the customer wants, while a
+term that appears in one article points straight at it. The
+<code>1 +</code> inside the logarithm guarantees idf is always positive,
+so a term that appears everywhere still contributes a little rather than
+nothing or a negative amount.</p>
+<p>The first version stores each article’s tf map. To answer a query, it
+takes the distinct query terms and, for every article, adds up tf × idf
+over the terms that article contains. To get df for a term it counts how
+many articles contain the term. This is correct, but look at where the
+time goes. As written, df is recounted inside the per-article loop,
+which makes the worst case O(A · Q · A) for A articles and Q query
+terms; computing df once per term would bring that down to O(A · Q), but
+that is still a scan of every article for every query, most of which
+share no words with the message at all.</p>
+<p>That observation is the key. A customer message has a handful of
+terms, and each term appears in a small fraction of the articles. Rather
+than asking every article “which query terms do you contain?”, we should
+ask each query term “which articles contain you?”. That is an
+<strong>inverted index</strong>: a map from each term to its postings,
+the set of articles that contain it, here stored as a map from article
+id to that article’s tf for the term. With it, df for a term is simply
+the size of its postings, and a query touches only the articles that
+share at least one term with it.</p>
+<p>The remaining piece is choosing the top k from the scored candidates.
+Sorting them all costs O(C log C) for C candidates. A heap of size at
+most k does it in O(C log k): keep the best k seen so far in a heap
+whose head is the <em>worst</em> of them, and for each new candidate,
+add it and, if the heap has grown past k, remove the head. Whatever
+survives is the best k. Getting the heap’s direction wrong is the most
+common mistake here: the head must be the worst element kept, because
+that is the one a better candidate should evict.</p>
+<p>Updates need care, because the index has to stay exact. The simplest
+correct approach is to treat an update as a removal followed by an
+insertion. Removal needs to know which terms the article contained, so
+we also keep each article’s tf map; and when removing an article empties
+a term’s postings, we remove the term entirely, so that df never counts
+an article that no longer exists.</p>
+<p><strong>The code.</strong> First the shared pieces: the stop words,
+the tokeniser, the weighted term frequency, and the ordering rule.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="bu">Set</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> STOP_WORDS <span class="op">=</span> <span class="bu">Set</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="st">&quot;a&quot;</span><span class="op">,</span> <span class="st">&quot;an&quot;</span><span class="op">,</span> <span class="st">&quot;the&quot;</span><span class="op">,</span> <span class="st">&quot;is&quot;</span><span class="op">,</span> <span class="st">&quot;to&quot;</span><span class="op">,</span> <span class="st">&quot;of&quot;</span><span class="op">,</span> <span class="st">&quot;and&quot;</span><span class="op">,</span> <span class="st">&quot;or&quot;</span><span class="op">,</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;in&quot;</span><span class="op">,</span> <span class="st">&quot;on&quot;</span><span class="op">,</span> <span class="st">&quot;for&quot;</span><span class="op">,</span> <span class="st">&quot;my&quot;</span><span class="op">,</span> <span class="st">&quot;i&quot;</span><span class="op">,</span> <span class="st">&quot;it&quot;</span><span class="op">,</span> <span class="st">&quot;how&quot;</span><span class="op">,</span> <span class="st">&quot;do&quot;</span><span class="op">,</span> <span class="st">&quot;can&quot;</span><span class="op">,</span> <span class="st">&quot;you&quot;</span><span class="op">,</span> <span class="st">&quot;me&quot;</span><span class="op">,</span> <span class="st">&quot;with&quot;</span><span class="op">);</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="dt">int</span> TITLE_WEIGHT <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> R2<span class="co">:</span> lowercase<span class="co">,</span> split on anything that is not a letter or digit<span class="co">,</span> drop blanks and stop words<span class="co">. */</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">tokenize</span><span class="op">(</span><span class="bu">String</span> text<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> tokens <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>text <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span> tokens<span class="op">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">String</span> raw <span class="op">:</span> text<span class="op">.</span><span class="fu">toLowerCase</span><span class="op">(</span><span class="bu">Locale</span><span class="op">.</span><span class="fu">ROOT</span><span class="op">).</span><span class="fu">split</span><span class="op">(</span><span class="st">&quot;[^a-z0-9]+&quot;</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span>raw<span class="op">.</span><span class="fu">isEmpty</span><span class="op">()</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>STOP_WORDS<span class="op">.</span><span class="fu">contains</span><span class="op">(</span>raw<span class="op">))</span> tokens<span class="op">.</span><span class="fu">add</span><span class="op">(</span>raw<span class="op">);</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tokens<span class="op">;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> weighted term frequency<span class="co">:</span> each title occurrence counts TITLE_WEIGHT<span class="co">,</span> each body occurrence <span class="co">1. */</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">weightedTermFrequency</span><span class="op">(</span><span class="bu">String</span> title<span class="op">,</span> <span class="bu">String</span> body<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> tf <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">String</span> t <span class="op">:</span> <span class="fu">tokenize</span><span class="op">(</span>title<span class="op">))</span> tf<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>t<span class="op">,</span> TITLE_WEIGHT<span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">String</span> t <span class="op">:</span> <span class="fu">tokenize</span><span class="op">(</span>body<span class="op">))</span> tf<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>t<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tf<span class="op">;</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Suggestion</span><span class="op">(</span><span class="dt">int</span> articleId<span class="op">,</span> <span class="dt">double</span> score<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> R4 order<span class="co">:</span> score DESC<span class="co">,</span> then id ASC<span class="co">. */</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="bu">Comparator</span><span class="op">&lt;</span>Suggestion<span class="op">&gt;</span> BEST_FIRST <span class="op">=</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingDouble</span><span class="op">(</span>Suggestion<span class="op">::</span>score<span class="op">).</span><span class="fu">reversed</span><span class="op">().</span><span class="fu">thenComparingInt</span><span class="op">(</span>Suggestion<span class="op">::</span>articleId<span class="op">);</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> Suggester <span class="op">{</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">upsertArticle</span><span class="op">(</span><span class="dt">int</span> id<span class="op">,</span> <span class="bu">String</span> title<span class="op">,</span> <span class="bu">String</span> body<span class="op">);</span>   <span class="co">// R1 (+ R5 update)</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">removeArticle</span><span class="op">(</span><span class="dt">int</span> id<span class="op">);</span>                              <span class="co">// R5</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">suggest</span><span class="op">(</span><span class="bu">String</span> message<span class="op">,</span> <span class="dt">int</span> k<span class="op">);</span>            <span class="co">// R3, R4</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The tokeniser lowercases with <code>Locale.ROOT</code> (so the result
+does not depend on the machine’s language settings) and splits on the
+regular expression <code>[^a-z0-9]+</code>, meaning “one or more
+characters that are not a lowercase letter or digit”. Splitting a string
+that begins with a separator produces an empty first token, so the loop
+skips empty strings as well as stop words.
+<code>weightedTermFrequency</code> uses <code>Map.merge</code> to add 2
+for each title occurrence and 1 for each body occurrence. The comparator
+<code>BEST_FIRST</code> orders by score descending and then by id
+ascending, as the prompt requires.</p>
+<p>The first version scores every article:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> v1<span class="co">:</span> store articles<span class="co">;</span> score every article per query<span class="co">. </span>O<span class="co">(</span>A <span class="co">*</span> Q<span class="co">)</span> per suggest<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="kw">class</span> ScanSuggester <span class="kw">implements</span> Suggester <span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;&gt;</span> tfByArticle <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">upsertArticle</span><span class="op">(</span><span class="dt">int</span> id<span class="op">,</span> <span class="bu">String</span> title<span class="op">,</span> <span class="bu">String</span> body<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        tfByArticle<span class="op">.</span><span class="fu">put</span><span class="op">(</span>id<span class="op">,</span> <span class="fu">weightedTermFrequency</span><span class="op">(</span>title<span class="op">,</span> body<span class="op">));</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">removeArticle</span><span class="op">(</span><span class="dt">int</span> id<span class="op">)</span> <span class="op">{</span> tfByArticle<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>id<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">suggest</span><span class="op">(</span><span class="bu">String</span> message<span class="op">,</span> <span class="dt">int</span> k<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Set</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> terms <span class="op">=</span> <span class="kw">new</span> <span class="bu">LinkedHashSet</span><span class="op">&lt;&gt;(</span><span class="fu">tokenize</span><span class="op">(</span>message<span class="op">));</span>    <span class="co">// repeated query words count once</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> n <span class="op">=</span> tfByArticle<span class="op">.</span><span class="fu">size</span><span class="op">();</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span>Suggestion<span class="op">&gt;</span> scored <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="bu">Map</span><span class="op">.</span><span class="fu">Entry</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;&gt;</span> a <span class="op">:</span> tfByArticle<span class="op">.</span><span class="fu">entrySet</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>            <span class="dt">double</span> score <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="bu">String</span> term <span class="op">:</span> terms<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>                <span class="bu">Integer</span> tf <span class="op">=</span> a<span class="op">.</span><span class="fu">getValue</span><span class="op">().</span><span class="fu">get</span><span class="op">(</span>term<span class="op">);</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>tf <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>                <span class="dt">int</span> df <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                              <span class="co">// O(A) — the bottleneck</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> <span class="op">(</span><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> other <span class="op">:</span> tfByArticle<span class="op">.</span><span class="fu">values</span><span class="op">())</span> <span class="cf">if</span> <span class="op">(</span>other<span class="op">.</span><span class="fu">containsKey</span><span class="op">(</span>term<span class="op">))</span> df<span class="op">++;</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>                score <span class="op">+=</span> tf <span class="op">*</span> <span class="fu">idf</span><span class="op">(</span>n<span class="op">,</span> df<span class="op">);</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>score <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> scored<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Suggestion</span><span class="op">(</span>a<span class="op">.</span><span class="fu">getKey</span><span class="op">(),</span> score<span class="op">));</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>        scored<span class="op">.</span><span class="fu">sort</span><span class="op">(</span>BEST_FIRST<span class="op">);</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> ids <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span><span class="op">(</span>k<span class="op">,</span> scored<span class="op">.</span><span class="fu">size</span><span class="op">());</span> i<span class="op">++)</span> ids<span class="op">.</span><span class="fu">add</span><span class="op">(</span>scored<span class="op">.</span><span class="fu">get</span><span class="op">(</span>i<span class="op">).</span><span class="fu">articleId</span><span class="op">());</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ids<span class="op">;</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Smoothed idf<span class="co">:</span> always <span class="co">&gt;</span> <span class="co">0,</span> rarer terms weigh more<span class="co">.</span> ln<span class="co">(1</span> <span class="co">+</span> N<span class="co">/</span>df<span class="co">). */</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">double</span> <span class="fu">idf</span><span class="op">(</span><span class="dt">int</span> totalArticles<span class="op">,</span> <span class="dt">int</span> docFrequency<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span><span class="op">(</span><span class="fl">1.0</span> <span class="op">+</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span> totalArticles <span class="op">/</span> docFrequency<span class="op">);</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The query terms go into a <code>LinkedHashSet</code>, which removes
+repeats while keeping the order the terms first appeared in; that is how
+“login login login” counts <code>login</code> once. Articles that score
+zero are never added to the candidate list.</p>
+<p>The improved version replaces the storage and the query, and keeps
+the same interface:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> v2<span class="co">:</span> inverted index term <span class="co">-&gt;</span> <span class="co">(</span>articleId <span class="co">-&gt;</span> weighted tf<span class="co">).</span> df<span class="co">(</span>term<span class="co">)</span> <span class="co">=</span> postings<span class="co">.</span>size<span class="co">()</span> in O<span class="co">(1).</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> suggest touches only articles sharing at least one term<span class="co">,</span> then a size<span class="co">-</span>k min<span class="co">-</span>heap<span class="co">.</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a> <span class="co">*/</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="kw">class</span> IndexedSuggester <span class="kw">implements</span> Suggester <span class="op">{</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;&gt;</span> postings <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;&gt;</span> tfByArticle <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span> <span class="co">// for removal</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">upsertArticle</span><span class="op">(</span><span class="dt">int</span> id<span class="op">,</span> <span class="bu">String</span> title<span class="op">,</span> <span class="bu">String</span> body<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">removeArticle</span><span class="op">(</span>id<span class="op">);</span>                                           <span class="co">// update = remove + add</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> tf <span class="op">=</span> <span class="fu">weightedTermFrequency</span><span class="op">(</span>title<span class="op">,</span> body<span class="op">);</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        tfByArticle<span class="op">.</span><span class="fu">put</span><span class="op">(</span>id<span class="op">,</span> tf<span class="op">);</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        tf<span class="op">.</span><span class="fu">forEach</span><span class="op">((</span>term<span class="op">,</span> count<span class="op">)</span> <span class="op">-&gt;</span> postings<span class="op">.</span><span class="fu">computeIfAbsent</span><span class="op">(</span>term<span class="op">,</span> t <span class="op">-&gt;</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;()).</span><span class="fu">put</span><span class="op">(</span>id<span class="op">,</span> count<span class="op">));</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">removeArticle</span><span class="op">(</span><span class="dt">int</span> id<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> tf <span class="op">=</span> tfByArticle<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>tf <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="bu">String</span> term <span class="op">:</span> tf<span class="op">.</span><span class="fu">keySet</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>            <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> list <span class="op">=</span> postings<span class="op">.</span><span class="fu">get</span><span class="op">(</span>term<span class="op">);</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>            list<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>list<span class="op">.</span><span class="fu">isEmpty</span><span class="op">())</span> postings<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>term<span class="op">);</span>               <span class="co">// keep df exact, no leaks</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">suggest</span><span class="op">(</span><span class="bu">String</span> message<span class="op">,</span> <span class="dt">int</span> k<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>k <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> n <span class="op">=</span> tfByArticle<span class="op">.</span><span class="fu">size</span><span class="op">();</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Double</span><span class="op">&gt;</span> scores <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="bu">String</span> term <span class="op">:</span> <span class="kw">new</span> <span class="bu">LinkedHashSet</span><span class="op">&lt;&gt;(</span><span class="fu">tokenize</span><span class="op">(</span>message<span class="op">)))</span> <span class="op">{</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>            <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> list <span class="op">=</span> postings<span class="op">.</span><span class="fu">get</span><span class="op">(</span>term<span class="op">);</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>list <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>            <span class="dt">double</span> w <span class="op">=</span> <span class="fu">idf</span><span class="op">(</span>n<span class="op">,</span> list<span class="op">.</span><span class="fu">size</span><span class="op">());</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>            list<span class="op">.</span><span class="fu">forEach</span><span class="op">((</span>articleId<span class="op">,</span> tf<span class="op">)</span> <span class="op">-&gt;</span> scores<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>articleId<span class="op">,</span> tf <span class="op">*</span> w<span class="op">,</span> <span class="bu">Double</span><span class="op">::</span>sum<span class="op">));</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>        <span class="co">// size-k heap whose head is the WORST kept suggestion</span></span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>        <span class="bu">PriorityQueue</span><span class="op">&lt;</span>Suggestion<span class="op">&gt;</span> heap <span class="op">=</span> <span class="kw">new</span> <span class="bu">PriorityQueue</span><span class="op">&lt;&gt;(</span>BEST_FIRST<span class="op">.</span><span class="fu">reversed</span><span class="op">());</span></span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>        scores<span class="op">.</span><span class="fu">forEach</span><span class="op">((</span>id<span class="op">,</span> s<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>            heap<span class="op">.</span><span class="fu">offer</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Suggestion</span><span class="op">(</span>id<span class="op">,</span> s<span class="op">));</span></span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>heap<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">&gt;</span> k<span class="op">)</span> heap<span class="op">.</span><span class="fu">poll</span><span class="op">();</span></span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>        <span class="op">});</span></span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span>Suggestion<span class="op">&gt;</span> best <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span>heap<span class="op">);</span></span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>        best<span class="op">.</span><span class="fu">sort</span><span class="op">(</span>BEST_FIRST<span class="op">);</span></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>        <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> ids <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span>best<span class="op">.</span><span class="fu">size</span><span class="op">());</span></span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span>Suggestion s <span class="op">:</span> best<span class="op">)</span> ids<span class="op">.</span><span class="fu">add</span><span class="op">(</span>s<span class="op">.</span><span class="fu">articleId</span><span class="op">());</span></span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ids<span class="op">;</span></span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>How the code works.</strong> <code>IndexedSuggester</code>
+keeps two maps: <code>postings</code>, the inverted index from term to
+(article id → tf), and <code>tfByArticle</code>, the forward map from
+article id to its term frequencies, which exists so that removal knows
+which postings to clean up. <code>upsertArticle</code> first calls
+<code>removeArticle</code>, which makes “update” and “insert” the same
+code path, then computes the article’s tf map, stores it, and adds the
+article to the postings of each of its terms. <code>removeArticle</code>
+takes the article’s tf map out of the forward map and removes the
+article from each of those terms’ postings, deleting any posting map
+that becomes empty. Removing an unknown id finds no tf map and does
+nothing.</p>
+<p><code>suggest</code> returns immediately for k ≤ 0. Otherwise it
+takes N from the size of the forward map and, for each distinct query
+term that has postings, computes idf once from the postings’ size and
+adds tf × idf to the running score of every article in those postings.
+At this point <code>scores</code> holds exactly the articles that share
+a term with the message, each with its full score; articles with no
+shared term never appear, which is how the “score 0 is never suggested”
+rule is honoured without a special case. The heap is a
+<code>PriorityQueue</code> built with
+<code>BEST_FIRST.reversed()</code>, so its head is the worst suggestion
+under the prompt’s ordering: lowest score, and among equal scores the
+highest id. Each candidate is offered and, if the heap exceeds k, the
+worst is polled away. Finally, because a <code>PriorityQueue</code> does
+not iterate in sorted order, the survivors are copied into a list and
+sorted best-first before their ids are returned.</p>
+<p>Here is <code>suggest("I can't reset my password", 3)</code> traced
+through v2. The apostrophe splits “can’t” into <code>can</code>, which
+is a stop word, and <code>t</code>, which is not.</p>
+<pre class="text"><code>tokens: i(stop) can(stop) t reset my(stop) password  -&gt; distinct terms {t, reset, password}
+N = 3
+&quot;t&quot;        : no postings -&gt; skip
+&quot;reset&quot;    : postings {1: 2(title)+1(body) = 3}           df=1  idf=ln(1+3/1)=ln4≈1.386  -&gt; s1 += 4.159
+&quot;password&quot; : postings {1: 2+1 = 3, 2: 1}                  df=2  idf=ln(1+3/2)=ln2.5≈0.916 -&gt; s1 += 2.749, s2 += 0.916
+scores {1: 6.908, 2: 0.916} -&gt; heap keeps both -&gt; sorted [1, 2]               OK</code></pre>
+<p>The second example is shorter: “login login login” has one distinct
+term, <code>login</code>, whose postings are {3: 2 + 1 = 3}, so article
+3 scores 3 × ln 4 and is the only suggestion. The query “the and of”
+tokenises to nothing, so no article scores and the answer is empty.</p>
+<p><strong>Cost.</strong> Let Q be the number of distinct query terms, P
+the number of postings entries the query touches, and C the number of
+candidate articles (C ≤ P). <code>suggest</code> costs O(Q + P + C log
+k): one pass over the terms, one score update per posting touched, and
+one heap operation of cost O(log k) per candidate.
+<code>upsertArticle</code> and <code>removeArticle</code> cost O(L)
+expected for an article of L tokens, because each distinct term costs
+one or two hash-map operations. Space is proportional to the number of
+distinct (term, article) pairs, stored once in the postings and once in
+the forward map.</p>
+<p>A word on floating point. Scores are sums of logarithms, and two
+articles that “should” tie can differ in the last bit depending on the
+order in which their terms were added. The code here happens to be safe,
+because both versions add each article’s contributions in the same term
+order and so produce identical sums. In production code you should not
+rely on exact equality of floating-point scores: round the scores to a
+fixed precision before comparing, or treat scores within a small
+tolerance as equal and then fall back to the id.</p>
+<p><strong>The follow-ups.</strong> Making <code>suggest</code> fast is
+the inverted index itself. Updates are handled by remove-then-add, and
+the point to make is that df must be derived from the live postings
+rather than stored once at insertion time, because it changes whenever
+any article is added or removed.</p>
+<p>Prefix matching needs a way to find every vocabulary term that begins
+with a given prefix. Either keep the vocabulary in a trie, or keep it in
+a <code>TreeMap&lt;String, …&gt;</code> and use
+<code>subMap(prefix, prefix + Character.MAX_VALUE)</code>, which returns
+exactly the keys that start with the prefix because they sort
+contiguously. Expand each query prefix into its matching terms, capping
+the expansion (for instance, to the m terms with the highest df) so that
+a two-letter prefix does not explode the query.</p>
+<p>Evaluating the ranking needs labelled data: a set of real customer
+messages, each paired with the article that actually answered it.
+Offline, measure precision at k (how often the right article is in the
+top k) and mean reciprocal rank (how high it appears). Online, measure
+how often a suggestion is clicked, or how often it resolves the
+conversation without a human.</p>
+<p>Improving relevance is worth mentioning but not building: normalising
+for document length (the BM25 formula adds a saturation parameter so
+that the tenth occurrence of a term counts less than the first, and a
+length-normalisation parameter so that long articles are not favoured
+just for being long), stemming (“resetting” matches “reset”), synonyms,
+and ultimately semantic embeddings searched with a nearest-neighbour
+index.</p>
+<p>At larger scale, shard by article: each shard indexes a subset of the
+articles, scores them using collection-wide N and df, and returns its
+own top k; the coordinator merges the shards’ sorted lists by repeatedly
+taking the best head among them with a heap, stopping after k. Sharding
+by <em>term</em> instead would split one article’s score across shards,
+so no shard could compute a complete score, and the per-shard top-k
+lists could not simply be merged.</p>
+<p><strong>Common misses.</strong> Computing df once when an article is
+inserted, so that it goes stale as soon as N changes or an article is
+removed. Counting a repeated query word more than once. Pointing the
+heap the wrong way, so that it keeps the worst k instead of the best.
+And forgetting to remove an article’s old postings on update, so that it
+keeps matching words it no longer contains.</p>
+</div></details>
+<h3 id="mock-3-earliest-meeting-slot-for-a-team-45-minute-sprint">Mock 3
+— Earliest meeting slot for a team (45-minute sprint)</h3>
+<blockquote>
+<p>Given each teammate’s busy intervals for a day, working hours
+<code>[workStart, workEnd)</code>, a duration <code>d</code> and a
+quorum <code>m</code>, return the earliest interval
+<code>[s, s + d)</code> inside working hours during which <strong>at
+least <code>m</code> teammates are free</strong>, or report that none
+exists. Times are minutes since midnight. Intervals are half-open
+<code>[start, end)</code>. A teammate’s intervals may be unsorted and
+may overlap each other.</p>
+<p>Example (09:00–17:00 = [540, 1020)):</p>
+<pre><code>alice: [540,600) [570,660)     bob: [600,630) [720,780)     carol: [540,570) [660,690)
+d=30, m=3 -&gt; [690,720)      d=30, m=2 -&gt; [570,600)      d=60, m=3 -&gt; [780,840)
+d=30, m=4 -&gt; none (only three teammates)      d=480, m=0 -&gt; [540,1020)</code></pre>
+</blockquote>
+<details class="fold"><summary>Interviewer notes</summary><div class="fold-body">
+<p>Clarifications to give if the candidate asks:</p>
+<ul>
+<li>Busy intervals may extend outside working hours; clip them.</li>
+<li>m = 0 means nobody needs to be free, so the answer is simply
+<code>[workStart, workStart + d)</code> if it fits in the day.</li>
+<li>Back-to-back meetings leave no gap between them.</li>
+</ul>
+<p>Signals to watch for:</p>
+<ul>
+<li>Does the candidate spot that one person’s overlapping meetings must
+be merged first? Otherwise alice is counted as busy twice during [570,
+600).</li>
+<li>Is a sweep line used, with a correct “free since” accumulator that
+carries a free stretch across consecutive segments?</li>
+</ul>
+<p>Follow-ups to push on:</p>
+<ol type="1">
+<li>“Return all slots, not just the earliest.”</li>
+<li>“Prefer the slot where the most people are free.”</li>
+<li>“What is the complexity with 10⁴ people with 20 meetings each?”</li>
+</ol>
+</div></details>
+<details class="fold"><summary>Reference solution (open only after your attempt)</summary><div class="fold-body">
+<p><strong>Thinking it through.</strong> The most direct approach works
+minute by minute. For each minute of the working day, count how many
+teammates are free (a teammate is free if none of their busy intervals
+contains that minute), and keep a running count of consecutive minutes
+on which at least m people were free; the moment that run reaches d, the
+slot is the last d minutes. With W minutes in the day and B busy
+intervals in total, that is O(W · B). For a single day, W is at most
+1,440, so this is genuinely acceptable, and saying so out loud is part
+of a good answer: it shows you know when the simple solution is
+enough.</p>
+<p>It stops being enough when time is finer-grained or the range is
+long, because the cost grows with the length of the day rather than with
+the number of meetings. The observation that removes that dependence is
+that the number of busy people only changes at the start or end of some
+meeting. Between two consecutive such moments, the count is constant. So
+instead of visiting every minute, we visit only those moments, a
+<strong>sweep line</strong>: turn each busy interval into a +1 event at
+its start and a −1 event at its end, sort the events by time, and walk
+them in order, keeping a running count of busy people. Each gap between
+consecutive event times is a segment on which the number of free people
+is k minus the running count, for k teammates.</p>
+<p>Finding the slot then means tracking where the current stretch of
+“enough people free” began. Walking the segments in order, if a segment
+has enough free people and no stretch is in progress, a stretch starts
+at the segment’s start; if a segment does not have enough free people,
+any stretch in progress is broken. Whenever a stretch in progress has
+lasted at least d minutes by the end of the current segment, the
+earliest slot is the d minutes from the stretch’s start. Because
+segments are visited in time order and we return at the first success,
+the slot we return is the earliest.</p>
+<p>There is one trap, and it is the whole point of this mock. A
+teammate’s own meetings can overlap: alice is in [540, 600) and [570,
+660). If we turn both into events directly, the running count rises by 2
+for alice during [570, 600), which makes it look as if two people are
+busy when only one is. The fix is to merge each teammate’s intervals
+before creating events, so each person contributes at most 1 to the
+count at any moment. Merging works like this: clip each interval to the
+working day and drop any that become empty, sort by start, then walk the
+sorted list, extending the last merged interval whenever the next one
+starts at or before its end, and otherwise starting a new one. Intervals
+that merely touch, such as [0, 5) and [5, 10), are merged too; for this
+problem that makes no difference to the answer, since the person is busy
+through the whole span either way.</p>
+<p>The events go into a <code>TreeMap</code> from time to net change.
+That does two jobs at once: it keeps the events sorted, and it combines
+several events at the same time into one net change. Combining is
+exactly right for half-open intervals: at the instant one meeting ends
+and another begins, the −1 and +1 cancel, and back-to-back meetings
+leave no free moment between them.</p>
+<p><strong>The code.</strong> Look for the clipping and merging helper
+at the bottom, and for the two separate pieces of state in the walk: the
+running <code>busyNow</code> count, and <code>freeSince</code>, the
+start of the current stretch.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Half<span class="co">-</span>open interval <span class="co">[</span>start<span class="co">,</span> end<span class="co">)</span> in minutes since midnight<span class="co">. */</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Interval</span><span class="op">(</span><span class="dt">int</span> start<span class="op">,</span> <span class="dt">int</span> end<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> Returns the earliest <span class="co">[</span>s<span class="co">,</span> s<span class="co">+</span>d<span class="co">)</span> inside <span class="co">[</span>workStart<span class="co">,</span> workEnd<span class="co">)</span> during which at least <span class="co">`</span>m<span class="co">`</span> of the</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> teammates are free<span class="co">,</span> or Optional<span class="co">.</span>empty<span class="co">()</span> if none exists<span class="co">.</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a> <span class="co">*</span> busyByTeammate<span class="co">.</span>get<span class="co">(</span>i<span class="co">)</span> <span class="co">=</span> teammate i<span class="co">&#39;</span>s busy intervals<span class="co">:</span> unsorted<span class="co">,</span> possibly overlapping<span class="co">.</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a> <span class="co">*/</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Optional<span class="op">&lt;</span>Interval<span class="op">&gt;</span> <span class="fu">earliestSlot</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;&gt;</span> busyByTeammate<span class="op">,</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                                       <span class="dt">int</span> workStart<span class="op">,</span> <span class="dt">int</span> workEnd<span class="op">,</span> <span class="dt">int</span> d<span class="op">,</span> <span class="dt">int</span> m<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> k <span class="op">=</span> busyByTeammate<span class="op">.</span><span class="fu">size</span><span class="op">();</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>d <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> m <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> m <span class="op">&gt;</span> k <span class="op">||</span> workEnd <span class="op">-</span> workStart <span class="op">&lt;</span> d<span class="op">)</span> <span class="cf">return</span> Optional<span class="op">.</span><span class="fu">empty</span><span class="op">();</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 1) Sweep events. Each teammate&#39;s intervals are MERGED first, otherwise two overlapping</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">//    meetings of the same person would count them as &quot;busy twice&quot;.</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">TreeMap</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> delta <span class="op">=</span> <span class="kw">new</span> <span class="bu">TreeMap</span><span class="op">&lt;&gt;();</span>               <span class="co">// time -&gt; change in #busy</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;</span> busy <span class="op">:</span> busyByTeammate<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span>Interval iv <span class="op">:</span> <span class="fu">mergeClipped</span><span class="op">(</span>busy<span class="op">,</span> workStart<span class="op">,</span> workEnd<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>            delta<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>iv<span class="op">.</span><span class="fu">start</span><span class="op">(),</span> <span class="dv">1</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>            delta<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>iv<span class="op">.</span><span class="fu">end</span><span class="op">(),</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>    delta<span class="op">.</span><span class="fu">putIfAbsent</span><span class="op">(</span>workEnd<span class="op">,</span> <span class="dv">0</span><span class="op">);</span>                                   <span class="co">// sentinel closes last stretch</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 2) Walk boundaries; between consecutive boundaries the busy count is constant.</span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> busyNow <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> cursor <span class="op">=</span> workStart<span class="op">;</span>           <span class="co">// start of the current segment</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Integer</span> freeSince <span class="op">=</span> <span class="kw">null</span><span class="op">;</span>         <span class="co">// start of the current run of &quot;enough people free&quot;</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="bu">Map</span><span class="op">.</span><span class="fu">Entry</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> e <span class="op">:</span> delta<span class="op">.</span><span class="fu">entrySet</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> t <span class="op">=</span> e<span class="op">.</span><span class="fu">getKey</span><span class="op">();</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>t <span class="op">&gt;</span> cursor<span class="op">)</span> <span class="op">{</span>                                            <span class="co">// segment [cursor, t)</span></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>            <span class="dt">boolean</span> enoughFree <span class="op">=</span> k <span class="op">-</span> busyNow <span class="op">&gt;=</span> m<span class="op">;</span></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>enoughFree <span class="op">&amp;&amp;</span> freeSince <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> freeSince <span class="op">=</span> cursor<span class="op">;</span></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(!</span>enoughFree<span class="op">)</span> freeSince <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>freeSince <span class="op">!=</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> t <span class="op">-</span> freeSince <span class="op">&gt;=</span> d<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> Optional<span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Interval</span><span class="op">(</span>freeSince<span class="op">,</span> freeSince <span class="op">+</span> d<span class="op">));</span></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>            cursor <span class="op">=</span> t<span class="op">;</span></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>        busyNow <span class="op">+=</span> e<span class="op">.</span><span class="fu">getValue</span><span class="op">();</span></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Optional<span class="op">.</span><span class="fu">empty</span><span class="op">();</span></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Sort<span class="co">,</span> clip to <span class="co">[</span>lo<span class="co">,</span> hi<span class="co">),</span> and merge overlapping or touching intervals of ONE teammate<span class="co">. */</span></span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;</span> <span class="fu">mergeClipped</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;</span> intervals<span class="op">,</span> <span class="dt">int</span> lo<span class="op">,</span> <span class="dt">int</span> hi<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;</span> sorted <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>Interval iv <span class="op">:</span> intervals<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> s <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span><span class="op">(</span>iv<span class="op">.</span><span class="fu">start</span><span class="op">(),</span> lo<span class="op">),</span> e <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span><span class="op">(</span>iv<span class="op">.</span><span class="fu">end</span><span class="op">(),</span> hi<span class="op">);</span></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>s <span class="op">&lt;</span> e<span class="op">)</span> sorted<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Interval</span><span class="op">(</span>s<span class="op">,</span> e<span class="op">));</span>                   <span class="co">// drop empty / outside</span></span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>    sorted<span class="op">.</span><span class="fu">sort</span><span class="op">(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingInt</span><span class="op">(</span>Interval<span class="op">::</span>start<span class="op">));</span></span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;</span> merged <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>Interval iv <span class="op">:</span> sorted<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span>merged<span class="op">.</span><span class="fu">isEmpty</span><span class="op">()</span> <span class="op">&amp;&amp;</span> iv<span class="op">.</span><span class="fu">start</span><span class="op">()</span> <span class="op">&lt;=</span> merged<span class="op">.</span><span class="fu">get</span><span class="op">(</span>merged<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">-</span> <span class="dv">1</span><span class="op">).</span><span class="fu">end</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>            Interval last <span class="op">=</span> merged<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>merged<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>            merged<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Interval</span><span class="op">(</span>last<span class="op">.</span><span class="fu">start</span><span class="op">(),</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span><span class="op">(</span>last<span class="op">.</span><span class="fu">end</span><span class="op">(),</span> iv<span class="op">.</span><span class="fu">end</span><span class="op">())));</span></span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>            merged<span class="op">.</span><span class="fu">add</span><span class="op">(</span>iv<span class="op">);</span></span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> merged<span class="op">;</span></span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The simple minute-by-minute version is worth mentioning first in the
+interview and, if time allows, writing, because it is easy to trust:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Brute force for small ranges<span class="co">:</span> check every minute against every busy interval<span class="co">. </span>O<span class="co">(</span>W <span class="co">*</span> <span class="co">(</span>k <span class="co">+</span> B<span class="co">))</span> for W minutes<span class="co">,</span> B intervals<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Optional<span class="op">&lt;</span>Interval<span class="op">&gt;</span> <span class="fu">earliestSlotBrute</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;&gt;</span> busyByTeammate<span class="op">,</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                                            <span class="dt">int</span> workStart<span class="op">,</span> <span class="dt">int</span> workEnd<span class="op">,</span> <span class="dt">int</span> d<span class="op">,</span> <span class="dt">int</span> m<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> k <span class="op">=</span> busyByTeammate<span class="op">.</span><span class="fu">size</span><span class="op">();</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>d <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> m <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> m <span class="op">&gt;</span> k <span class="op">||</span> workEnd <span class="op">-</span> workStart <span class="op">&lt;</span> d<span class="op">)</span> <span class="cf">return</span> Optional<span class="op">.</span><span class="fu">empty</span><span class="op">();</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> run <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> minute <span class="op">=</span> workStart<span class="op">;</span> minute <span class="op">&lt;</span> workEnd<span class="op">;</span> minute<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> free <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>Interval<span class="op">&gt;</span> busy <span class="op">:</span> busyByTeammate<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>            <span class="dt">boolean</span> isBusy <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span>Interval iv <span class="op">:</span> busy<span class="op">)</span> <span class="cf">if</span> <span class="op">(</span>iv<span class="op">.</span><span class="fu">start</span><span class="op">()</span> <span class="op">&lt;=</span> minute <span class="op">&amp;&amp;</span> minute <span class="op">&lt;</span> iv<span class="op">.</span><span class="fu">end</span><span class="op">())</span> <span class="op">{</span> isBusy <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> <span class="cf">break</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(!</span>isBusy<span class="op">)</span> free<span class="op">++;</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>        run <span class="op">=</span> free <span class="op">&gt;=</span> m <span class="op">?</span> run <span class="op">+</span> <span class="dv">1</span> <span class="op">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>run <span class="op">==</span> d<span class="op">)</span> <span class="cf">return</span> Optional<span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Interval</span><span class="op">(</span>minute <span class="op">-</span> d <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> minute <span class="op">+</span> <span class="dv">1</span><span class="op">));</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Optional<span class="op">.</span><span class="fu">empty</span><span class="op">();</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>It asks a yes-or-no question for each person at each minute, so
+overlapping meetings cannot make anyone count twice, and it only looks
+at minutes inside the working day, so it needs no clipping. That makes
+it a trustworthy reference to compare the sweep against when you
+practise.</p>
+<p><strong>How the code works.</strong> <code>earliestSlot</code> begins
+by rejecting inputs that can have no answer: a non-positive duration, a
+quorum larger than the team, or a duration longer than the working day.
+It then builds the event map from each teammate’s merged, clipped
+intervals. It also inserts a zero event at <code>workEnd</code> if there
+is none, so that the walk has a final boundary and the last segment of
+the day is examined.</p>
+<p>The walk keeps <code>cursor</code>, the start of the segment
+currently being examined, and <code>busyNow</code>, the number of busy
+people on that segment. For each event time <code>t</code>, if
+<code>t</code> is beyond <code>cursor</code>, then
+<code>[cursor, t)</code> is a segment with a constant count, and it is
+judged before the event at <code>t</code> is applied: if enough people
+are free, a stretch starts at <code>cursor</code> unless one is already
+running; if not, any stretch is broken. If a stretch is running and has
+reached d minutes by <code>t</code>, the answer is returned. Only then
+does the event at <code>t</code> update <code>busyNow</code>. An event
+at exactly <code>workStart</code> produces no segment (there is nothing
+before it), which is why that check is <code>t &gt; cursor</code>.</p>
+<p>Here is the trace for d = 30, m = 3. After merging, alice has a
+single interval.</p>
+<pre class="text"><code>merged: alice [540,660)  bob [600,630) [720,780)  carol [540,570) [660,690)
+delta:  540:+2  570:-1  600:+1  630:-1  660:0(-1 alice,+1 carol)  690:-1  720:+1  780:-1  1020:0
+segments (busy count -&gt; free = 3 - busy):
+ [540,570) busy 2 free 1   [570,600) busy 1 free 2   [600,630) busy 2   [630,660) busy 1
+ [660,690) busy 1 (carol)  [690,720) busy 0 free 3 -&gt; freeSince=690, length 30 &gt;= 30 -&gt; [690,720)   OK</code></pre>
+<p>At 660, alice’s meeting ends and carol’s begins, and the two events
+cancel to a net 0, so the count stays at 1 across the boundary. For m =
+2 the walk stops much earlier: [570, 600) has two people free, a stretch
+starts at 570, and it reaches 30 minutes at 600, giving [570, 600). Had
+we skipped merging, alice would be counted twice on that segment, and
+the answer for m = 2 would come out wrong.</p>
+<p><strong>Cost.</strong> With B busy intervals in total, the time is
+O(B log B): sorting each person’s intervals and inserting 2B events into
+the <code>TreeMap</code> both cost that, and the walk is O(B). Space is
+O(B) for the merged lists and the events. For 10⁴ people with 20
+meetings each, B is 2 × 10⁵, which runs comfortably in well under a
+second.</p>
+<p><strong>The follow-ups.</strong> To return every slot rather than the
+earliest, do not return at the first success; instead, record each
+maximal stretch of “enough free” whose length is at least d, or, if the
+product wants slots on fixed boundaries such as every fifteen minutes,
+every aligned start inside such a stretch.</p>
+<p>To prefer the slot where the most people are free, record the free
+count on each segment. A slot of length d spans some run of consecutive
+segments, and the number of people free throughout it is the
+<em>minimum</em> free count across those segments. If slots may start at
+any time, the best one can be found by sliding a window of width d
+across the segments and tracking the window’s minimum with a monotonic
+deque: a double-ended queue of segment indices whose free counts
+increase from front to back, so the front is always the current minimum.
+That makes the whole search linear in the number of segments.</p>
+<p>A common variant distinguishes required from optional attendees.
+Require every required person to be free, which is the same sweep with m
+equal to the number of required people counted only over them, and among
+the qualifying slots prefer the one with the most optional attendees
+free.</p>
+</div></details>
+<hr />
+<h2 id="re-solve-list-cold-timed-no-notes">3. Re-solve list: cold,
+timed, no notes</h2>
+<p>A problem you solved once, with the explanation in front of you, is
+not the same as a problem you can solve from a blank editor. The list
+below gathers the problems from earlier chapters that are closest to the
+round’s format or that most reliably expose weaknesses under pressure.
+Pick the ones you found hardest, or the first four if nothing stands
+out. Solve each in a plain editor with a 25-minute timer and without
+notes, talking out loud as you would in the round, and only then compare
+with the chapter.</p>
+<ol type="1">
+<li><strong>Day 9, Problem 1 — Conversation router</strong>
+(least-loaded available teammate, per-teammate capacity, a waiting
+queue). This is the closest of all the course’s problems to the shape of
+the round: several interacting requirements, and a data-structure choice
+driven by “find the least-loaded teammate with room”.</li>
+<li><strong>Day 4, Problem 10 — LRU Cache (LeetCode 146)</strong>,
+hand-built from a <code>HashMap</code> and a doubly linked list. It is
+short but tests pointer discipline: every operation must update both
+structures consistently.</li>
+<li><strong>Day 9, Problem 5 — In-memory key-value store with nested
+transactions.</strong> Many small requirements (begin, commit, rollback,
+nesting) make it a test of completeness rather than cleverness.</li>
+<li><strong>Day 5, Problem 9 — Time Based Key-Value Store (LeetCode
+981).</strong> The “latest value at or before time t” question, answered
+with <code>TreeMap.floorEntry</code> or binary search.</li>
+<li><strong>Day 9, Problem 3 — A per-key API rate limiter</strong>, in
+both the sliding-log and token-bucket forms. Practical, with an injected
+clock so that time can be reasoned about.</li>
+<li><strong>Day 7, Problem 8 — Accounts Merge (LeetCode 721).</strong>
+Union-find applied to merging customer identities that share an email
+address.</li>
+<li><strong>Day 6, Problems 6 and 7 — Flatten a nested list, and Flatten
+Nested List Iterator (LeetCode 341).</strong> Recursion versus an
+explicit stack, and lazy iteration.</li>
+<li><strong>Day 3, Problems 6 and 9 — Merge Intervals (LeetCode 56) and
+Meeting Rooms II (LeetCode 253).</strong> The two basic interval
+techniques, merging after sorting and counting overlaps, which Mock 3
+combines.</li>
+<li><strong>Day 5, Problem 3 — Top K Frequent Words (LeetCode
+692).</strong> A test of comparator correctness: count descending, then
+word ascending, with the heap facing the right way.</li>
+<li><strong>Day 9, Problem 2 — Invite customers within 100 km of the
+office.</strong> Parsing input, the haversine distance formula,
+filtering and sorting: small, but every step must be right.</li>
+</ol>
+<hr />
+<h2 id="final-review-the-course-in-one-sitting">4. Final review: the
+course in one sitting</h2>
+<p>This section is meant to be read slowly the evening before, as a
+recap of what you already know, organised around the four things the
+round will test: how you work, how you choose data structures, how well
+you know Java’s sharp edges, and whether you can explain the guarantees
+and trade-offs of the tools you use.</p>
+<h3 id="the-process">The process</h3>
+<p>Everything in the round follows from a single fact: your code will be
+judged by reading it, not by running it. That is why the process
+front-loads understanding and back-loads verification. Read the prompt
+twice, restate it in your own words, and type the requirements and
+assumptions as a numbered comment block. Ask only the questions whose
+answers would change your code, such as how ties are broken, whether ids
+can be unknown, or whether time can go backwards; for anything you do
+not ask, choose a sensible answer and write it down as an
+assumption.</p>
+<p>Before writing code, state the simplest approach that works, in words
+and with its cost, and then name its bottleneck: the operation that is
+too slow, and why. The right data structure is the one that makes that
+operation cheap, and saying so in those terms (“the hot path is ‘give me
+the first <code>limit</code> in order’, so I want a sorted structure,
+not a scan”) is exactly the reasoning the interviewer wants to hear.
+Then build a first version that meets every requirement, narrating your
+decisions as you go, and aim to have it by about minute forty-five. If
+something like input validation threatens that, leave a TODO and say
+so.</p>
+<p>Once v1 exists, trace the prompt’s example through the code line by
+line, writing down the state as you go, and tick each requirement
+against the code. This trace is your substitute for a test run, and it
+is where most bugs are caught. Only then optimise, keeping the public
+interface unchanged so that the trace remains valid. Close by recapping
+the time and space complexity, giving a sentence or two on production
+concerns such as concurrency, validation or scale, and offering the
+natural extension.</p>
+<h3 id="choosing-data-structures">Choosing data structures</h3>
+<p>The structures you will use almost every time are few, and each is
+defined by the operations it makes cheap. A <code>HashMap</code> or
+<code>HashSet</code> gives expected O(1) lookup, insertion and removal
+by key, and is the default for counting, grouping, and “have I seen this
+before?”. A <code>LinkedHashMap</code> adds a predictable iteration
+order, either insertion order or, if constructed in access-order mode,
+least-recently-used first; overriding its <code>removeEldestEntry</code>
+method turns it into an LRU cache in a few lines. When you need order
+among the keys, rather than just lookup, you move to a
+<code>TreeMap</code> or <code>TreeSet</code>, a balanced search tree:
+every operation is O(log n), and in exchange you get the smallest and
+largest elements, the nearest key at or below or above a value
+(<code>floorKey</code>, <code>ceilingKey</code>), ordered iteration and
+range views.</p>
+<p>A <code>PriorityQueue</code> is a binary heap. It answers only one
+question cheaply, “what is the smallest element?”, in O(1), with O(log
+n) insertion and removal of that smallest element. It does not iterate
+in sorted order, and removing or finding an arbitrary element costs
+O(n), which is why a problem that needs updates or ordered walks usually
+wants a <code>TreeSet</code> instead. An <code>ArrayDeque</code> is the
+right stack and queue: O(1) amortised at both ends, but it forbids null
+elements. An <code>ArrayList</code> gives O(1) indexed access and
+amortised O(1) appends, but insertion or removal in the middle shifts
+elements and costs O(n). Finally, union-find (a disjoint-set forest)
+answers “are these two in the same group?” and merges groups in
+effectively constant amortised time, written O(α(n)); the reason is
+given at the end of this section.</p>
+<p>Recognising which technique a problem wants is mostly a matter of
+listening to the phrasing. Counting or grouping means a hash map, filled
+with <code>merge</code> or <code>computeIfAbsent</code>. Finding a pair
+that sums to a target means a hash map from value to index, so each
+element can look up its complement. Questions about sums of contiguous
+ranges mean prefix sums, often with a hash map of prefix sums seen so
+far. The longest or shortest contiguous window satisfying some
+constraint means a sliding window: extend the right edge, and shrink the
+left edge while the window is invalid. Pairs or triples in sorted input
+mean two pointers moving towards each other. Overlapping intervals, room
+counts and concurrency mean sorting by start and merging, or a sweep
+line of +1 and −1 events, where for half-open intervals an end at time t
+must be processed before a start at time t. “The next greater element”
+means a monotonic stack, and “the maximum of every window” a monotonic
+deque. The top k of anything means a heap of size k whose head is the
+worst element kept, and a running median means two heaps. “The latest
+value at or before time t” means <code>TreeMap.floorEntry</code> or
+binary search on a sorted list. “The smallest X that works”, or
+“minimise the maximum”, means binary search on the answer itself, which
+is valid whenever feasibility is monotonic in X. Hierarchies mean
+building a parent-to-children map and traversing it, watching for cycles
+and orphans. Grids and networks mean breadth-first search for the fewest
+steps, Dijkstra’s algorithm when edges have weights, topological sort
+for dependencies, and union-find for merging groups. And a sequence of
+choices whose subproblems repeat means dynamic programming, which you
+define by its state, its recurrence, its base cases, the order in which
+states are filled, and where the answer is read from.</p>
+<p>The table below collects the costs from the discussion above, for
+quick reference.</p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Key operations</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HashMap</code>/<code>HashSet</code></td>
+<td>get/put/remove/contains</td>
+<td>O(1) expected; unordered iteration</td>
+</tr>
+<tr>
+<td><code>LinkedHashMap</code></td>
+<td>order-preserving map; LRU via access order +
+<code>removeEldestEntry</code></td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><code>TreeMap</code>/<code>TreeSet</code></td>
+<td>floor/ceiling/first/last/pollFirst/subMap/remove</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td><code>PriorityQueue</code></td>
+<td>offer/poll</td>
+<td>O(log n); peek O(1); remove(obj)/contains O(n); iteration not
+sorted</td>
+</tr>
+<tr>
+<td><code>ArrayDeque</code></td>
+<td>both ends</td>
+<td>O(1) amortised; no nulls</td>
+</tr>
+<tr>
+<td><code>ArrayList</code></td>
+<td>get/set/add at end</td>
+<td>O(1) amortised; insert or remove in the middle O(n)</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td>objects: stable merge-based sort; primitives: unstable quicksort
+variant</td>
+<td>O(n log n)</td>
+</tr>
+<tr>
+<td>Union-find</td>
+<td>find/union with path compression + rank</td>
+<td>O(α(n)) amortised</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3
+id="java-traps-that-code-review-catches-and-a-hand-trace-might-not">Java
+traps that code review catches and a hand-trace might not</h3>
+<p>Because your code will not be compiled or run, a handful of Java
+behaviours that would normally surface as a failing test have to be
+caught by knowing them. Comparing boxed numbers with <code>==</code>
+compares object identity, not value; it happens to work for
+<code>Integer</code> values between −128 and 127, because Java caches
+those objects, and then fails for larger ones, so always use
+<code>equals</code> or unbox first. Integer arithmetic overflows
+silently: use <code>long</code> for sums and products that might exceed
+about two billion, <code>Math.addExact</code> where overflow should be
+an error, and <code>lo + (hi - lo) / 2</code> rather than
+<code>(lo + hi) / 2</code> for a midpoint. The same overflow makes a
+comparator written as <code>(a, b) -&gt; a - b</code> wrong for large or
+negative values; use <code>Integer.compare</code> or
+<code>Comparator.comparingInt</code>.</p>
+<p>Comparators have two further traps. <code>reversed()</code> reverses
+the entire comparator built up to that point, so its position in a chain
+matters, as Mock 1 showed. And a <code>TreeSet</code> or
+<code>TreeMap</code> treats two elements that compare as zero as the
+same element, so a comparator without a final, unique tie-break will
+silently drop data. On a <code>List&lt;Integer&gt;</code>,
+<code>remove(1)</code> removes the element at index 1, not the value 1;
+for the value, write <code>remove(Integer.valueOf(1))</code>.
+<code>String.split</code> takes a regular expression, so
+<code>split(".")</code> splits on every character, and it drops trailing
+empty strings unless you pass a negative limit such as
+<code>split(",", -1)</code>. Assigning the result of
+<code>map.get</code> or <code>treeMap.floorKey</code> to a primitive
+<code>int</code> throws a <code>NullPointerException</code> when the key
+is absent, because unboxing <code>null</code> fails. Changing a field
+that contributes to an object’s hash code or comparison while the object
+is inside a <code>HashMap</code> or <code>TreeSet</code> makes it
+unfindable, which is why Mock 1 detaches before it changes anything.
+Iterating over a <code>PriorityQueue</code> visits its internal array in
+heap order, which is not sorted; to get sorted output, poll repeatedly
+or copy and sort. And deep recursion, on the order of ten thousand
+nested calls or more depending on the stack size, throws
+<code>StackOverflowError</code>, so a DFS over a long chain or a large
+grid may need an explicit stack.</p>
+<h3 id="explaining-the-tools-you-use">Explaining the tools you use</h3>
+<p>The interviewer may pause on any structure you use and ask why it
+costs what it costs, or why you chose it. They want the guarantee, the
+caveat and the reason for the choice, not the library’s internals, and
+each answer below is short enough to give aloud.</p>
+<p>A <code>HashMap</code> maps each key’s hash code to a bucket, so a
+lookup inspects only a few keys and costs O(1) on average. That average
+depends on a reasonable <code>hashCode</code>, and on keys whose
+<code>equals</code> and <code>hashCode</code> are based on their values
+and never change while stored; iteration order is unspecified, and the
+class is not thread-safe. Choose it for lookup, counting and grouping
+when order does not matter.</p>
+<p>A <code>PriorityQueue</code> is a heap: a tree kept just ordered
+enough that the smallest element is always at the top, so
+<code>peek</code> is O(1) and <code>offer</code> and <code>poll</code>
+are O(log n), since each touches one path of a balanced tree. It is not
+sorted internally, so iteration is not in order, and finding or removing
+an arbitrary element is O(n). Choose it when you only ever need the
+extreme element; choose a <code>TreeSet</code> when you also need
+updates or ordered walks.</p>
+<p><code>TreeMap</code> and <code>TreeSet</code> are balanced binary
+search trees, so every operation follows one root-to-leaf path and costs
+O(log n), and iteration is in sorted order. The comparator is their only
+notion of equality, so elements that compare as zero collapse into one;
+always end the comparator with a unique tie-break. Choose them when you
+need the smallest or largest, the nearest key to a value, range views or
+arbitrary deletion.</p>
+<p>Java sorts objects with a stable merge-based sort, O(n log n) in the
+worst case and fast on nearly sorted input, so equal elements keep their
+order and multi-key sorts compose. Primitive arrays use a quicksort
+variant that is not stable, which does not matter for primitives. Either
+way, the comparator must obey its contract, or the output is wrong or
+the sort throws.</p>
+<p>An <code>ArrayDeque</code> gives amortised O(1) insertion and removal
+at both ends with no per-element allocation, which makes it the right
+stack and queue. It forbids <code>null</code> because <code>poll</code>
+returns <code>null</code> to signal that the deque is empty.</p>
+<p>The algorithms you write yourself deserve a sentence of reasoning
+too, because here the interviewer is checking your understanding rather
+than your knowledge of a library. Breadth-first search finds shortest
+paths in an unweighted graph because it visits vertices in order of
+their distance from the source, so the first time it reaches a vertex is
+along a shortest path. Dijkstra’s algorithm generalises this to weighted
+graphs by always finalising the unvisited vertex with the smallest
+tentative distance; that greedy step is valid only if weights are
+non-negative, since a negative edge could later provide a shorter route
+to a vertex already finalised. Union-find keeps each group as a tree
+with a representative at its root; path compression (pointing every node
+visited during a <code>find</code> directly at the root) and union by
+rank (attaching the shorter tree under the taller) together make any
+sequence of operations run in O(α(n)) amortised time each, where α is
+the inverse Ackermann function, which is at most 4 for any input that
+could exist.</p>
+<p>Appendix A (<code>appendix-a-java-collections-guide.md</code>)
+collects the same guarantees, caveats and when-to-use notes for every
+collection in one place.</p>
+<hr />
+<h2 id="day-of-checklist">5. Day-of checklist</h2>
+<p>This is a genuine checklist, meant to be ticked off in order.</p>
+<p><strong>The evening before</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Re-read the final review in this
+chapter and the 60-minute playbook in Day 1. Nothing else: new material
+the night before adds anxiety, not skill.</label></li>
+<li><label><input type="checkbox" />Open the HackerRank link, and check
+your camera, microphone and internet connection. Keep a charger plugged
+in.</label></li>
+<li><label><input type="checkbox" />Decide what you will write if the
+editor offers only an older JDK: a small final class with a constructor
+and getters instead of a <code>record</code>, ordinary
+<code>switch</code> statements instead of switch expressions, explicit
+types instead of <code>var</code>, and <code>Arrays.asList</code> or
+<code>new ArrayList&lt;&gt;()</code> instead of
+<code>List.of</code>.</label></li>
+</ul>
+<p><strong>In the first five minutes of the session</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Choose Java in the language menu,
+and look at what the editor gives you: is there a template with a
+<code>main</code> class already, and does input arrive through standard
+input or through a method signature you must implement?</label></li>
+<li><label><input type="checkbox" />Say out loud how you are going to
+begin: “I’ll start by restating the problem and listing the requirements
+as comments, then ask a few questions.”</label></li>
+<li><label><input type="checkbox" />Type the requirements block (R1…Rn)
+and the assumptions (A1…An) before any code.</label></li>
+</ul>
+<p><strong>During the session</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Glance at the clock at 15, 30, 45
+and 50 minutes. If you are behind at 30, cut scope out loud and say what
+you are deferring, rather than silently running out of
+time.</label></li>
+<li><label><input type="checkbox" />Whenever you have been silent for
+more than about 30 seconds, say what you are weighing, even if it is
+only “I’m deciding between a heap and a sorted set for
+this”.</label></li>
+<li><label><input type="checkbox" />When the interviewer gives a hint,
+acknowledge it, say how it changes your plan, and use it. Hints are
+offered to help, and ignoring one is noticed.</label></li>
+<li><label><input type="checkbox" />Before saying you are done, trace
+the example through your code, tick every requirement in the block, and
+state the time and space complexity.</label></li>
+</ul>
+<p><strong>Closing</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Summarise in one breath: “It meets
+R1 to Rn. The complexity is <strong><em>. With more time I’d
+</em></strong>.” Add one sentence of production thinking, such as how
+you would make it thread-safe, validate input, or monitor
+it.</label></li>
+<li><label><input type="checkbox" />Ask one genuine question about the
+team, for example how the team balances shipping quickly with the
+quality bar on AI features, or what a typical first project looks
+like.</label></li>
+</ul>
+<p>Many interview loops also include a separate conversation about the
+company’s values. It is outside the scope of this course, but it
+deserves its own preparation: a bank of specific stories from your own
+work, each of which illustrates one or two of those values.</p>
+<hr />
+<h2 id="end-of-course-self-check">6. End-of-course self-check</h2>
+<p>Before the interview, you should be able to tick every item below
+honestly. If one is unticked, it tells you where to spend any time you
+have left.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />I completed at least two full
+60-minute mocks, talking out loud, and scored them.</label></li>
+<li><label><input type="checkbox" />In both mocks I finished a complete
+v1 before minute 45, and traced it by hand before calling it
+done.</label></li>
+<li><label><input type="checkbox" />I can say, without notes, what
+<code>HashMap</code>, <code>PriorityQueue</code>, <code>TreeMap</code>
+and Java’s sorts guarantee, where each bites, and when I would choose
+each.</label></li>
+<li><label><input type="checkbox" />I re-solved at least four problems
+from the re-solve list cold, each in under 25 minutes.</label></li>
+<li><label><input type="checkbox" />I know my own three most common
+failure modes, and the specific counter-habit for each.</label></li>
+</ul>
+<h3 id="review-questions">Review questions</h3>
+<details class="fold"><summary>Why does a mock have to be done in a plain editor, without running the code?</summary><div class="fold-body">
+<p>Because the round judges correctness by reading, not by running. If
+you practise with a compiler and test runs, you practise leaning on
+them, and you never build the habit that replaces them on the day:
+tracing the example through the code by hand and ticking the
+requirements. The plain editor also removes autocomplete, so you find
+out which API details you actually know.</p>
+</div></details>
+<details class="fold"><summary>Why aim for a complete v1 by minute 45 rather than going straight for the optimal solution?</summary><div class="fold-body">
+<p>The round asks for a complete solution, and a missing requirement is
+a correctness failure, whereas a slow but complete solution is a pass
+that can then be improved. Having v1 by minute 45 leaves time to trace
+it, fix what the trace finds, and discuss the optimisation. Going
+straight for the optimum risks ending the hour with a clever solution to
+part of the problem.</p>
+</div></details>
+<details class="fold"><summary>In Mock 1, why must a conversation be detached before its priority or waiting time changes?</summary><div class="fold-body">
+<p>A <code>TreeSet</code> locates an element by comparing it with stored
+elements, so it finds an element only in the position that matches its
+key when it was inserted. Changing the key in place leaves the element
+stored in the wrong position, and a later <code>remove</code> searches
+the wrong branch and fails. Detaching the stored snapshot first, then
+attaching a new one, keeps every index consistent.</p>
+</div></details>
+<details class="fold"><summary>In Mock 2, why is an inverted index faster than scoring every article, and what keeps its df values correct?</summary><div class="fold-body">
+<p>A short message shares terms with only a few articles, so looking up
+each query term’s postings touches only those articles instead of all of
+them. df for a term is the size of its postings, which is always current
+as long as updates remove the old postings before adding new ones and
+removals delete empty posting maps.</p>
+</div></details>
+<details class="fold"><summary>In Mock 3, what goes wrong if you skip merging each person’s intervals?</summary><div class="fold-body">
+<p>Overlapping meetings of the same person each add +1 to the busy
+count, so during the overlap that person is counted as busy twice. The
+number of free people is then understated, and the sweep can miss a
+valid slot. In the example, alice’s [540, 600) and [570, 660) would make
+[570, 600) look as if only one person were free, and the answer for m =
+2 would be wrong.</p>
+</div></details>
+<details class="fold"><summary>Java sorts objects and primitives with different algorithms. What is the difference that matters, and why?</summary><div class="fold-body">
+<p>Stability. Objects are sorted with a stable merge-based sort, so
+equal elements keep their original order, which matters because equal
+objects can still be distinguishable and lets you sort by one key and
+then another. Primitives are sorted with a faster quicksort variant that
+is not stable, which is harmless because equal primitive values cannot
+be told apart. Both are O(n log n).</p>
+</div></details>
+<details class="fold"><summary>Last rapid-fire: “Why did you pick a TreeSet here rather than a PriorityQueue?”</summary><div class="fold-body">
+<p>“I need three operations: take the best element, remove an arbitrary
+element when it’s updated or closed, and iterate the first
+<code>limit</code> in order. A TreeSet does all three in O(log n), plus
+O(limit) for the iteration. A PriorityQueue gives O(log n) poll, but
+O(n) arbitrary removal, and its iteration order isn’t sorted. If I only
+ever needed repeated poll-min with rare updates, I’d use a PriorityQueue
+with lazy deletion instead.”</p>
+</div></details>
+
+    </div>
+    <footer class="chapter-footer">
+      <button id="complete-toggle" class="complete-toggle" type="button" data-slug="day-10">Mark chapter complete</button>
+      <div class="pager-grid"><a class="pager-card prev" href="day-09.html"><span class="pager-dir">← PREVIOUS</span><span class="pager-title">Day 09 · Practical, Product-Flavoured Problems</span></a><a class="pager-card next" href="appendix-a.html"><span class="pager-dir">NEXT →</span><span class="pager-title">Appendix A · Java Collections: Guarantees, Caveats &amp; When to Use Each</span></a></div>
+    </footer>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list"><li><a class="toc-h2" href="#how-to-run-a-mock-so-that-it-teaches-you-something">1. How to
+run a mock so that it teaches you something</a></li>
+<li><a class="toc-h3" href="#the-conditions-and-why-each-one-matters">The conditions, and why
+each one matters</a></li>
+<li><a class="toc-h3" href="#pacing-where-you-should-be-on-the-clock">Pacing: where you
+should be on the clock</a></li>
+<li><a class="toc-h3" href="#scoring-yourself-afterwards">Scoring yourself afterwards</a></li>
+<li><a class="toc-h2" href="#three-mock-interviews">2. Three mock interviews</a></li>
+<li><a class="toc-h3" href="#mock-1-teammate-inbox-with-priority-and-snooze-60-minutes">Mock
+1 — Teammate inbox with priority and snooze (60 minutes)</a></li>
+<li><a class="toc-h3" href="#mock-2-suggest-help-center-articles-for-a-customer-message-60-minutes">Mock
+2 — Suggest help-center articles for a customer message (60
+minutes)</a></li>
+<li><a class="toc-h3" href="#mock-3-earliest-meeting-slot-for-a-team-45-minute-sprint">Mock 3
+— Earliest meeting slot for a team (45-minute sprint)</a></li>
+<li><a class="toc-h2" href="#re-solve-list-cold-timed-no-notes">3. Re-solve list: cold,
+timed, no notes</a></li>
+<li><a class="toc-h2" href="#final-review-the-course-in-one-sitting">4. Final review: the
+course in one sitting</a></li>
+<li><a class="toc-h3" href="#the-process">The process</a></li>
+<li><a class="toc-h3" href="#choosing-data-structures">Choosing data structures</a></li>
+<li><a class="toc-h3" href="#java-traps-that-code-review-catches-and-a-hand-trace-might-not">Java
+traps that code review catches and a hand-trace might not</a></li>
+<li><a class="toc-h3" href="#explaining-the-tools-you-use">Explaining the tools you use</a></li>
+<li><a class="toc-h2" href="#day-of-checklist">5. Day-of checklist</a></li>
+<li><a class="toc-h2" href="#end-of-course-self-check">6. End-of-course self-check</a></li>
+<li><a class="toc-h3" href="#review-questions">Review questions</a></li></ul>
+  </aside>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appendix A — Java Collections: Guarantees, Caveats &amp; When to Use Each · Practical Problem Solving in Java</title>
+  <meta name="description" content="Side-by-side operational complexities, edge cases, and selection rules for every Java collection." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/videos.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">PS/Java</span>
+        <span>Problem Solving in Java</span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link " href="index.html">Course</a>
+      <a class="nav-link active" href="day-01.html">Chapters</a>
+      <a class="nav-link " href="code.html">Code Explorer (143)</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.pdf" target="_blank">PDF</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.epub">EPUB</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" aria-label="Search">
+        <span>🔍 Search…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Dark/Light Theme">☀️</button>
+    </div>
+  </div>
+</header>
+<div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search course">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input id="search-input" type="search" placeholder="Search chapters, patterns, algorithms, or Java files…" autocomplete="off" />
+      <kbd style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">ESC</kbd>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+
+<div class="docs-layout">
+  
+<aside class="sidebar">
+  <div class="sidebar-group-title">10-Day Curriculum</div>
+  <a class="sidebar-link " href="day-01.html" data-chapter-slug="day-01"><span><strong>Day 01</strong> · The Interview Playbook &amp; the Java Toolkit</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-02.html" data-chapter-slug="day-02"><span><strong>Day 02</strong> · Arrays, Strings &amp; Hashing</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-03.html" data-chapter-slug="day-03"><span><strong>Day 03</strong> · Two Pointers, Sliding Windows &amp; Intervals</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-04.html" data-chapter-slug="day-04"><span><strong>Day 04</strong> · Stacks, Queues, Monotonic Structures &amp; Linked Lists</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-05.html" data-chapter-slug="day-05"><span><strong>Day 05</strong> · Heaps, Sorting, Binary Search &amp; Ordered Maps</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-06.html" data-chapter-slug="day-06"><span><strong>Day 06</strong> · Trees, Tries &amp; Recursion</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-07.html" data-chapter-slug="day-07"><span><strong>Day 07</strong> · Graphs</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-08.html" data-chapter-slug="day-08"><span><strong>Day 08</strong> · Backtracking &amp; Dynamic Programming</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-09.html" data-chapter-slug="day-09"><span><strong>Day 09</strong> · Practical, Product-Flavoured Problems</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-10.html" data-chapter-slug="day-10"><span><strong>Day 10</strong> · Mock Interviews &amp; Final Review</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Reference Appendices</div>
+  <a class="sidebar-link active" href="appendix-a.html" data-chapter-slug="appendix-a"><span><strong>Appendix A</strong> · Java Collections: Guarantees, Caveats &amp; When to Use Each</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="appendix-b.html" data-chapter-slug="appendix-b"><span><strong>Appendix B</strong> · Recognising Patterns: From Problem Signals to Techniques</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="appendix-c.html" data-chapter-slug="appendix-c"><span><strong>Appendix C</strong> · Java Interview Cheat Sheet</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Resources</div>
+  <a class="sidebar-link" href="code.html"><span>☕ Interactive Code Explorer</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.pdf" target="_blank"><span>📄 Download Book PDF</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.epub"><span>📘 Download Book EPUB</span></a>
+</aside>
+
+  <article class="article-wrap">
+    
+    <div class="prose">
+      <h1
+id="appendix-a-java-collections-guarantees-caveats-and-when-to-use-each">Appendix
+A — Java Collections: Guarantees, Caveats and When to Use Each</h1>
+<p>This appendix is a reference for the moment in an interview when you
+have written <code>new TreeMap&lt;&gt;()</code> or
+<code>list.sort(...)</code> and the interviewer asks, “why that one?” A
+good answer has three parts:</p>
+<ol type="1">
+<li><strong>What it guarantees:</strong> the cost of the operations you
+use, and whether it keeps order.</li>
+<li><strong>The caveat that could bite you:</strong> the thing that
+produces a wrong answer or slow code if you forget it.</li>
+<li><strong>Why it fits this problem better than the
+alternative.</strong></li>
+</ol>
+<p>Interviewers rarely want to hear how the library is built. They want
+to hear that you chose deliberately and know where the tool breaks. Each
+section below is written so you can say it more or less as it
+stands.</p>
+<p>The last section covers the principles behind the algorithms you
+write yourself (BFS, Dijkstra, union-find, dynamic programming). There,
+the reasoning <em>is</em> the point, because the correctness of your own
+code rests on it.</p>
+<hr />
+<h2 id="lists-arraylist-and-linkedlist">1. Lists: <code>ArrayList</code>
+and <code>LinkedList</code></h2>
+<p><strong>What <code>ArrayList</code> gives you.</strong> An
+<code>ArrayList</code> is a resizable array. Reading or writing by index
+is O(1), and appending to the end is O(1) amortised: the list
+occasionally grows by copying into a larger array, but those copies are
+rare enough that the average cost per append stays constant. Inserting
+or removing anywhere other than the end is O(n), because every later
+element has to shift. <code>contains</code> and <code>indexOf</code> are
+O(n) scans.</p>
+<p><strong>Caveats.</strong></p>
+<ul>
+<li><strong>Removing from the front.</strong> <code>remove(0)</code>
+inside a loop turns a linear algorithm into a quadratic one. If you need
+to remove from the front, you want a queue (section 2), not a list.</li>
+<li><strong>Membership tests in a loop.</strong>
+<code>list.contains(x)</code> inside a loop is the most common hidden
+O(n²) in interview code. Use a <code>HashSet</code> for membership.</li>
+<li><strong><code>remove</code> is overloaded on
+<code>List&lt;Integer&gt;</code>.</strong> <code>remove(int)</code>
+removes by position; <code>remove(Object)</code> removes by value. So
+<code>list.remove(5)</code> removes the element at index 5, not the
+value 5. Write <code>list.remove(Integer.valueOf(5))</code> when you
+mean the value.</li>
+<li><strong>Boxing.</strong> An <code>ArrayList&lt;Integer&gt;</code>
+holds boxed objects. For large numeric data, a plain <code>int[]</code>
+is several times smaller and faster.</li>
+</ul>
+<p><strong><code>LinkedList</code></strong> gives O(1) insertion and
+removal at either end, but O(n) access by index, and it spends
+considerably more memory per element. In practice
+<code>ArrayDeque</code> is the better queue or stack and
+<code>ArrayList</code> the better list. There’s rarely a reason to
+choose <code>LinkedList</code> in an interview. When you need a linked
+list for O(1) removal from the middle, as in an LRU cache, you write
+your own nodes so you can keep direct references to them.</p>
+<p><strong>When to use.</strong> Choose <code>ArrayList</code> as the
+default sequence, and <code>int[]</code> when the size is known and the
+values are primitive.</p>
+<hr />
+<h2 id="stacks-and-queues-arraydeque">2. Stacks and queues:
+<code>ArrayDeque</code></h2>
+<p><strong>What it gives you.</strong> <code>ArrayDeque</code> supports
+adding and removing at both ends in O(1) amortised time, so it serves as
+a stack (<code>push</code>, <code>pop</code>, <code>peek</code>), a FIFO
+queue (<code>offer</code>, <code>poll</code>, <code>peek</code>) or a
+double-ended queue.</p>
+<p><strong>Caveats.</strong></p>
+<ul>
+<li><strong>No nulls.</strong> It rejects <code>null</code>, because
+<code>poll</code> and <code>peek</code> use <code>null</code> to mean
+“empty”.</li>
+<li><strong>Empty behaviour differs by method.</strong> On an empty
+deque, <code>pop</code> and <code>remove</code> throw an exception,
+while <code>poll</code> and <code>peek</code> return <code>null</code>.
+Pick the method family whose empty behaviour you want.</li>
+<li><strong>Middle operations are slow.</strong> Removing from the
+middle or calling <code>contains</code> is O(n).</li>
+<li><strong>Not thread-safe.</strong> Use
+<code>ArrayBlockingQueue</code> or <code>ConcurrentLinkedDeque</code>
+when threads share it.</li>
+</ul>
+<p><strong>Why not <code>Stack</code>?</strong> <code>Stack</code> is a
+legacy class. It synchronises every call (a cost you don’t need), it
+exposes index-based methods that let you break the stack discipline, and
+it iterates from bottom to top, which surprises people. Its own
+documentation recommends <code>Deque</code> instead.</p>
+<p><strong>When to use.</strong> Use <code>ArrayDeque</code> for any
+stack, any BFS queue, any sliding window over recent events, and
+monotonic stacks and deques.</p>
+<hr />
+<h2 id="hash-based-maps-and-sets-hashmap-hashset-linkedhashmap">3.
+Hash-based maps and sets: <code>HashMap</code>, <code>HashSet</code>,
+<code>LinkedHashMap</code></h2>
+<p><strong>What <code>HashMap</code> gives you.</strong> A
+<code>HashMap</code> turns each key into a position in a table, so
+<code>get</code>, <code>put</code>, <code>remove</code> and
+<code>containsKey</code> are O(1) <em>on average</em>. The average holds
+when keys have a reasonable <code>hashCode</code>. With a pathological
+hash function, many keys land in the same place and operations slow
+down, although the results stay correct. <code>HashSet</code> is the
+same idea storing keys only.</p>
+<p><strong>Caveats that matter.</strong></p>
+<ul>
+<li><strong>The <code>equals</code>/<code>hashCode</code>
+contract.</strong> Objects that are <code>equals</code> must have the
+same <code>hashCode</code>. If you override one and not the other,
+lookups fail silently. Records and <code>String</code> get this right
+automatically, which is why they make good keys.</li>
+<li><strong>Never mutate a key while it is in the map.</strong> If a
+field that affects <code>hashCode</code> changes, the entry becomes
+unreachable: <code>get</code> can’t find it, yet it still occupies
+space. To change a key, remove the entry, change the key, and re-insert
+it.</li>
+<li><strong>Arrays are poor keys.</strong> An <code>int[]</code> uses
+identity equality, so a new array with the same contents is a different
+key. Use a <code>record</code>, a <code>List&lt;Integer&gt;</code>, or
+two ints packed into a <code>long</code>.</li>
+<li><strong>Iteration order is unspecified,</strong> and it can change
+as the map grows. Never let output depend on it. Sort the entries, or
+use <code>LinkedHashMap</code> or <code>TreeMap</code>.</li>
+<li><strong><code>get</code> returning <code>null</code> is
+ambiguous.</strong> It means either “absent” or “present with a null
+value”. Use <code>getOrDefault</code> or <code>containsKey</code> when
+the difference matters. Unboxing a <code>null</code> into an
+<code>int</code> throws a <code>NullPointerException</code>.</li>
+<li><strong>No iterating while modifying.</strong> Changing the map
+while iterating over it throws
+<code>ConcurrentModificationException</code>. Use
+<code>entrySet().removeIf(...)</code> or the iterator’s own
+<code>remove</code>.</li>
+<li><strong>Not thread-safe.</strong> See section 7.</li>
+</ul>
+<p><strong><code>LinkedHashMap</code></strong> has the same costs but
+remembers insertion order, or access order if you ask for it. Choose it
+when output must follow arrival order, or when you want a quick LRU
+cache: construct it with access order, and override
+<code>removeEldestEntry</code> to evict when the size exceeds the
+capacity.</p>
+<p><strong>When to use.</strong> Choose a hash map for counting,
+grouping, membership, “have I seen this before?”, and mapping ids to
+objects. Prefer an <code>int[]</code> counting array when the keys are
+small dense integers such as letters <code>'a'</code>–<code>'z'</code>.
+Prefer a <code>TreeMap</code> when you need order or range queries.</p>
+<hr />
+<h2 id="ordered-maps-and-sets-treemap-treeset">4. Ordered maps and sets:
+<code>TreeMap</code>, <code>TreeSet</code></h2>
+<p><strong>What they give you.</strong> A <code>TreeMap</code> is a
+balanced binary search tree, so every operation walks a single
+root-to-leaf path of length O(log n). That makes <code>get</code>,
+<code>put</code> and <code>remove</code> O(log n), and it also answers
+questions a hash map cannot:</p>
+<ul>
+<li><code>firstKey</code> and <code>lastKey</code> give the smallest and
+largest key.</li>
+<li><code>floorKey(k)</code> gives the largest key ≤ k, and
+<code>ceilingKey(k)</code> the smallest key ≥ k.</li>
+<li><code>headMap</code>, <code>tailMap</code> and <code>subMap</code>
+give range views.</li>
+<li>Iteration returns keys in sorted order.</li>
+</ul>
+<p><strong>Caveats.</strong></p>
+<ul>
+<li><strong>The comparator defines equality.</strong> A
+<code>TreeSet</code> or <code>TreeMap</code> treats two elements as the
+same if <code>compare</code> returns 0, whatever <code>equals</code>
+says. A comparator on priority alone silently drops the second of two
+different items that share a priority. Always end the comparator chain
+with a unique key, such as the id.</li>
+<li><strong>Don’t change a sort key in place.</strong> Changing a field
+the comparator reads, while the element is in the tree, corrupts the
+order. Remove the element, change it, and re-insert it.</li>
+<li><strong>Navigation methods can return <code>null</code>.</strong>
+<code>floorKey</code> and similar methods return <code>null</code> when
+no key qualifies, so unboxing that result straight into a primitive
+throws.</li>
+<li><strong>Range sizes are not free.</strong> Asking a range view for
+its size walks the range, so it costs time proportional to the number of
+keys in it. There’s no O(log n) “how many keys lie between a and
+b”.</li>
+</ul>
+<p><strong>When to use.</strong> Choose a <code>TreeMap</code> or
+<code>TreeSet</code> when you need sorted output, “the value as of time
+t” (<code>floorEntry</code>), the minimum and maximum together, or the
+best element <em>plus</em> arbitrary removal or update. The last case is
+the key difference from a heap. If you only need exact-key lookups, a
+<code>HashMap</code> is faster.</p>
+<hr />
+<h2 id="priority-queues-priorityqueue">5. Priority queues:
+<code>PriorityQueue</code></h2>
+<p><strong>What it gives you.</strong> A heap keeps its elements just
+ordered enough that the smallest, by the comparator, is always
+available. <code>peek</code> is O(1), <code>offer</code> and
+<code>poll</code> are O(log n), and building a queue from an existing
+collection in one call is O(n). For a max-heap, pass
+<code>Comparator.reverseOrder()</code>.</p>
+<p><strong>Caveats.</strong></p>
+<ul>
+<li><strong>Iteration is not sorted.</strong> Iterating or printing a
+<code>PriorityQueue</code> shows its internal order, not a sorted one.
+To consume in order, call <code>poll</code> repeatedly.</li>
+<li><strong>Arbitrary removal is slow.</strong>
+<code>remove(Object)</code> and <code>contains</code> are O(n). When you
+need to delete or update arbitrary elements, either use a
+<code>TreeSet</code> or use <em>lazy deletion</em>: leave the stale
+entry in the queue and skip it when it reaches the top. Dijkstra’s
+algorithm in Java is usually written this way.</li>
+<li><strong>Mutation breaks it.</strong> Changing an element’s priority
+while it is inside the queue silently breaks the ordering.</li>
+<li><strong>Ties come out in no particular order.</strong> If
+first-come-first-served matters among equal priorities, add an
+increasing sequence number as the last comparator key.</li>
+</ul>
+<p><strong>When to use.</strong> Choose a priority queue for repeated
+“take the best” with few or no arbitrary deletions: top-k (keep a heap
+of size k whose head is the worst element kept), merging k sorted
+streams, scheduling by deadline, and Dijkstra. Choose a plain sort when
+you need everything in order once. Choose a <code>TreeSet</code> when
+you also need removal or iteration in order.</p>
+<hr />
+<h2 id="sorting-comparators-and-binary-search">6. Sorting, comparators
+and binary search</h2>
+<p><strong>What the sorts guarantee.</strong></p>
+<ul>
+<li><strong>Objects</strong> (<code>List.sort</code>,
+<code>Collections.sort</code>, <code>Arrays.sort(Object[])</code>) are
+sorted with a <strong>stable</strong> merge-based algorithm: O(n log n)
+in the worst case, and close to O(n) when the input is already nearly
+sorted. Stable means that elements which compare equal keep their
+original relative order.</li>
+<li><strong>Primitive arrays</strong> (<code>Arrays.sort(int[])</code>)
+use a quicksort variant that is fast in practice and not stable. That is
+harmless for primitives, because two equal <code>int</code>s can’t be
+told apart.</li>
+</ul>
+<p><strong>Caveats.</strong></p>
+<ul>
+<li><strong>Comparators must be consistent.</strong> Never write
+<code>(a, b) -&gt; a - b</code>: the subtraction overflows for large
+values of opposite sign and gives wrong orderings. Use
+<code>Integer.compare(a, b)</code> or
+<code>Comparator.comparingInt(...)</code>.</li>
+<li><strong>An inconsistent comparator can throw.</strong> A comparator
+that isn’t transitive can make the object sort throw “Comparison method
+violates its general contract!”.</li>
+<li><strong><code>reversed()</code> applies to the whole chain.</strong>
+It reverses everything built before it, so reverse one key with
+<code>comparing(key, Comparator.reverseOrder())</code>, or apply
+<code>reversed()</code> immediately after that key.</li>
+<li><strong><code>int[]</code> has no comparator sort.</strong> There’s
+no <code>Arrays.sort(int[], comparator)</code>. Sort ascending and read
+backwards, or box the values.</li>
+<li><strong><code>int[][]</code> needs a comparator</strong> to sort by
+a column.</li>
+</ul>
+<p><strong>When stability matters.</strong> Stability matters when you
+sort by one key and want an earlier ordering to survive among ties. It
+is usually clearer to write one comparator with
+<code>thenComparing</code> and not rely on stability at all.</p>
+<p><strong>Binary search.</strong> <code>Arrays.binarySearch</code> and
+<code>Collections.binarySearch</code> need sorted input. They return the
+index if the key is found, and <code>-(insertionPoint) - 1</code> if it
+isn’t. With duplicates, <em>which</em> matching index you get is
+unspecified. For “first occurrence” or “last occurrence”, write your own
+lower-bound search over a half-open range <code>[lo, hi)</code>, using
+<code>mid = lo + (hi - lo) / 2</code> so the midpoint can’t
+overflow.</p>
+<hr />
+<h2 id="strings-boxing-overflow-and-concurrency-the-everyday-traps">7.
+Strings, boxing, overflow and concurrency: the everyday traps</h2>
+<p><strong>Strings</strong> are immutable, so they’re safe as keys.</p>
+<ul>
+<li><strong>Concatenating in a loop is quadratic.</strong> Repeated
+<code>s += piece</code> copies the whole string each time, so it is
+O(n²) overall. Use a <code>StringBuilder</code>.</li>
+<li><strong><code>substring</code> copies</strong> its characters, so it
+costs time proportional to its length.</li>
+<li><strong><code>split</code> takes a regular expression.</strong>
+Characters like <code>"."</code> and <code>"|"</code> must be escaped,
+and trailing empty strings are dropped unless you pass a limit of
+<code>-1</code>.</li>
+<li><strong>Compare with <code>equals</code>, never
+<code>==</code>.</strong></li>
+</ul>
+<p><strong>Boxing.</strong></p>
+<ul>
+<li><code>Integer</code> values between −128 and 127 are cached, which
+is why <code>==</code> between two boxed values seems to work for small
+numbers and then fails for large ones. Compare boxed values with
+<code>equals</code>, or unbox them first.</li>
+<li>Unboxing <code>null</code> throws a
+<code>NullPointerException</code>.</li>
+</ul>
+<p><strong>Overflow.</strong></p>
+<ul>
+<li><code>int</code> arithmetic wraps silently. Use <code>long</code>
+for sums, products, timestamps in milliseconds, and money in minor
+units. Widen <em>before</em> the operation: <code>(long) a * b</code>,
+not <code>(long) (a * b)</code>.</li>
+<li>Use <code>Math.addExact</code> or <code>Math.multiplyExact</code>
+when you would rather get an exception than a wrong number.</li>
+<li><code>Math.abs(Integer.MIN_VALUE)</code> is still negative.</li>
+</ul>
+<p><strong>Recursion depth.</strong> Every call uses stack space, and
+Java doesn’t optimise tail calls. Recursion that is as deep as the input
+is large can throw <code>StackOverflowError</code> somewhere in the tens
+of thousands of frames. Examples are a skewed tree, a long linked list,
+or a DFS over a large grid. When the input rather than a balance
+guarantee decides the depth, use an explicit <code>ArrayDeque</code>
+stack, or BFS.</p>
+<p><strong>Concurrency, if the interviewer asks “what if this were
+multi-threaded?”.</strong></p>
+<ul>
+<li><strong>One lock when several structures must stay
+consistent.</strong> Most interview solutions update two or three
+structures that must agree with each other, so the simplest correct
+answer is a single lock around each public method.</li>
+<li><strong><code>ConcurrentHashMap</code> for a single map.</strong>
+When the state really is one map, a <code>ConcurrentHashMap</code>
+works, and its <code>compute</code>, <code>merge</code>,
+<code>computeIfAbsent</code> and <code>putIfAbsent</code> are atomic per
+key. So <code>map.merge(k, 1, Integer::sum)</code> is a safe
+counter.</li>
+<li><strong>The trap is check-then-act across two calls.</strong>
+<code>if (!map.containsKey(k)) map.put(k, v)</code> is a race even on a
+thread-safe map.</li>
+<li><strong><code>LongAdder</code></strong> is the better choice for a
+heavily contended counter.</li>
+</ul>
+<hr />
+<h2 id="principles-behind-the-algorithms-you-write">8. Principles behind
+the algorithms you write</h2>
+<p>These are worth being able to state in a few sentences, because your
+own code’s correctness depends on them.</p>
+<p><strong>Breadth-first search finds shortest paths in unweighted
+graphs.</strong> A FIFO queue processes every node at distance d before
+any node at distance d + 1. So the first time a node is reached, it is
+reached by a path with the fewest edges. Mark a node as visited when you
+<em>enqueue</em> it, not when you dequeue it; otherwise the same node
+can be queued many times. The cost is O(V + E).</p>
+<p><strong>Dijkstra’s algorithm needs non-negative weights.</strong> It
+repeatedly settles the unsettled node with the smallest tentative
+distance. That choice is safe because any other route to that node must
+pass through some node that is at least as far away, and adding
+non-negative edges can only make the route longer. A negative edge
+breaks that argument; use Bellman–Ford instead. Java’s
+<code>PriorityQueue</code> can’t lower an element’s priority in place,
+so push a new (distance, node) pair and skip stale pairs when they are
+polled. The cost is O((V + E) log V).</p>
+<p><strong>Union-find is effectively constant time per
+operation.</strong> Each group is a tree identified by its root.</p>
+<ul>
+<li><code>find</code> follows parent links to the root, and <em>path
+compression</em> shortens those links as it goes.</li>
+<li><code>union</code> attaches the smaller tree under the larger
+(<em>union by size</em>).</li>
+</ul>
+<p>With both optimisations, a sequence of operations costs close to O(1)
+each. Use it for dynamic connectivity, for merging records that share an
+attribute, and for detecting cycles in undirected graphs.</p>
+<p><strong>Top-k selection.</strong></p>
+<ul>
+<li>A size-k heap gives O(n log k), and it also works on streams.</li>
+<li>Sorting gives O(n log n), and is the simplest.</li>
+<li>Quickselect, which partitions like quicksort but recurses into one
+side only, gives expected O(n) with a random pivot and O(n²) in the
+worst case.</li>
+</ul>
+<p><strong>Dynamic programming applies when two things
+hold.</strong></p>
+<ul>
+<li><em>Optimal substructure:</em> the best answer is built from the
+best answers to smaller subproblems.</li>
+<li><em>Overlapping subproblems:</em> the same subproblem comes up many
+times.</li>
+</ul>
+<p>Memoisation computes each subproblem once, so the total cost is
+(number of states) × (work per state). Tabulation fills the same table
+in dependency order without recursion, which avoids deep call stacks. A
+greedy algorithm is the special case where one locally best choice is
+provably safe. When you can’t argue that it’s safe, look for a
+counterexample; for instance, coins {1, 3, 4} with target 6 defeat the
+greedy approach.</p>
+<hr />
+<h2 id="choosing-at-a-glance">9. Choosing at a glance</h2>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>You need…</th>
+<th>Choose</th>
+<th>Instead of</th>
+<th>Because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lookup, insert and delete by key, no order</td>
+<td><code>HashMap</code> / <code>HashSet</code></td>
+<td><code>TreeMap</code></td>
+<td>O(1) average vs O(log n)</td>
+</tr>
+<tr>
+<td>the same, plus insertion or recency order</td>
+<td><code>LinkedHashMap</code></td>
+<td><code>HashMap</code> + extra list</td>
+<td>order kept at the same cost</td>
+</tr>
+<tr>
+<td>sorted keys, floor/ceiling, ranges</td>
+<td><code>TreeMap</code> / <code>TreeSet</code></td>
+<td><code>HashMap</code> + sort per query</td>
+<td>O(log n) per query instead of O(n log n)</td>
+</tr>
+<tr>
+<td>repeated “take the best”, few deletions</td>
+<td><code>PriorityQueue</code></td>
+<td><code>TreeSet</code></td>
+<td>simpler, smaller constant factor</td>
+</tr>
+<tr>
+<td>best element plus arbitrary removal or update</td>
+<td><code>TreeSet</code> (unique tie-break)</td>
+<td><code>PriorityQueue</code></td>
+<td>PQ <code>remove(Object)</code> is O(n)</td>
+</tr>
+<tr>
+<td>stack, queue, deque, sliding window</td>
+<td><code>ArrayDeque</code></td>
+<td><code>Stack</code>, <code>LinkedList</code></td>
+<td>O(1) at both ends, no legacy baggage</td>
+</tr>
+<tr>
+<td>indexed sequence</td>
+<td><code>ArrayList</code></td>
+<td><code>LinkedList</code></td>
+<td>O(1) index access</td>
+</tr>
+<tr>
+<td>counts over small dense integer keys</td>
+<td><code>int[]</code></td>
+<td><code>HashMap&lt;Integer, Integer&gt;</code></td>
+<td>no boxing, far less memory</td>
+</tr>
+<tr>
+<td>groups that merge over time</td>
+<td>union-find (your own)</td>
+<td>re-running BFS</td>
+<td>near-constant per operation</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+    </div>
+    <footer class="chapter-footer">
+      <button id="complete-toggle" class="complete-toggle" type="button" data-slug="appendix-a">Mark chapter complete</button>
+      <div class="pager-grid"><a class="pager-card prev" href="day-10.html"><span class="pager-dir">← PREVIOUS</span><span class="pager-title">Day 10 · Mock Interviews &amp; Final Review</span></a><a class="pager-card next" href="appendix-b.html"><span class="pager-dir">NEXT →</span><span class="pager-title">Appendix B · Recognising Patterns: From Problem Signals to Techniques</span></a></div>
+    </footer>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list"><li><a class="toc-h2" href="#lists-arraylist-and-linkedlist">1. Lists: ArrayList
+and LinkedList</a></li>
+<li><a class="toc-h2" href="#stacks-and-queues-arraydeque">2. Stacks and queues:
+ArrayDeque</a></li>
+<li><a class="toc-h2" href="#hash-based-maps-and-sets-hashmap-hashset-linkedhashmap">3.
+Hash-based maps and sets: HashMap, HashSet,
+LinkedHashMap</a></li>
+<li><a class="toc-h2" href="#ordered-maps-and-sets-treemap-treeset">4. Ordered maps and sets:
+TreeMap, TreeSet</a></li>
+<li><a class="toc-h2" href="#priority-queues-priorityqueue">5. Priority queues:
+PriorityQueue</a></li>
+<li><a class="toc-h2" href="#sorting-comparators-and-binary-search">6. Sorting, comparators
+and binary search</a></li>
+<li><a class="toc-h2" href="#strings-boxing-overflow-and-concurrency-the-everyday-traps">7.
+Strings, boxing, overflow and concurrency: the everyday traps</a></li>
+<li><a class="toc-h2" href="#principles-behind-the-algorithms-you-write">8. Principles behind
+the algorithms you write</a></li>
+<li><a class="toc-h2" href="#choosing-at-a-glance">9. Choosing at a glance</a></li></ul>
+  </aside>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

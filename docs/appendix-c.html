@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appendix C — Java Interview Cheat Sheet · Practical Problem Solving in Java</title>
+  <meta name="description" content="Compact copy-ready templates, idioms, and pre-interview sanity checks." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/videos.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">PS/Java</span>
+        <span>Problem Solving in Java</span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link " href="index.html">Course</a>
+      <a class="nav-link active" href="day-01.html">Chapters</a>
+      <a class="nav-link " href="code.html">Code Explorer (143)</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.pdf" target="_blank">PDF</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.epub">EPUB</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" aria-label="Search">
+        <span>🔍 Search…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Dark/Light Theme">☀️</button>
+    </div>
+  </div>
+</header>
+<div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search course">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input id="search-input" type="search" placeholder="Search chapters, patterns, algorithms, or Java files…" autocomplete="off" />
+      <kbd style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">ESC</kbd>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+
+<div class="docs-layout">
+  
+<aside class="sidebar">
+  <div class="sidebar-group-title">10-Day Curriculum</div>
+  <a class="sidebar-link " href="day-01.html" data-chapter-slug="day-01"><span><strong>Day 01</strong> · The Interview Playbook &amp; the Java Toolkit</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-02.html" data-chapter-slug="day-02"><span><strong>Day 02</strong> · Arrays, Strings &amp; Hashing</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-03.html" data-chapter-slug="day-03"><span><strong>Day 03</strong> · Two Pointers, Sliding Windows &amp; Intervals</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-04.html" data-chapter-slug="day-04"><span><strong>Day 04</strong> · Stacks, Queues, Monotonic Structures &amp; Linked Lists</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-05.html" data-chapter-slug="day-05"><span><strong>Day 05</strong> · Heaps, Sorting, Binary Search &amp; Ordered Maps</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-06.html" data-chapter-slug="day-06"><span><strong>Day 06</strong> · Trees, Tries &amp; Recursion</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-07.html" data-chapter-slug="day-07"><span><strong>Day 07</strong> · Graphs</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-08.html" data-chapter-slug="day-08"><span><strong>Day 08</strong> · Backtracking &amp; Dynamic Programming</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-09.html" data-chapter-slug="day-09"><span><strong>Day 09</strong> · Practical, Product-Flavoured Problems</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-10.html" data-chapter-slug="day-10"><span><strong>Day 10</strong> · Mock Interviews &amp; Final Review</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Reference Appendices</div>
+  <a class="sidebar-link " href="appendix-a.html" data-chapter-slug="appendix-a"><span><strong>Appendix A</strong> · Java Collections: Guarantees, Caveats &amp; When to Use Each</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="appendix-b.html" data-chapter-slug="appendix-b"><span><strong>Appendix B</strong> · Recognising Patterns: From Problem Signals to Techniques</span><span class="sidebar-check">✓</span></a><a class="sidebar-link active" href="appendix-c.html" data-chapter-slug="appendix-c"><span><strong>Appendix C</strong> · Java Interview Cheat Sheet</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Resources</div>
+  <a class="sidebar-link" href="code.html"><span>☕ Interactive Code Explorer</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.pdf" target="_blank"><span>📄 Download Book PDF</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.epub"><span>📘 Download Book EPUB</span></a>
+</aside>
+
+  <article class="article-wrap">
+    
+    <div class="prose">
+      <h1 id="appendix-c-java-interview-cheat-sheet">Appendix C — Java
+Interview Cheat Sheet</h1>
+<p>This is the page to print and keep beside you while you practise. It
+isn’t meant to teach: each idea here is developed properly in the
+chapter named next to it. It’s meant to remove the small hesitations
+(“is it <code>getOrDefault</code> or <code>getOrElse</code>?”, “which
+way round does the heap go for top-k?”) that cost minutes in a 60-minute
+round.</p>
+<p>The first half covers declarations, idioms and API tables. The second
+half gives thirteen short templates for the techniques that come up most
+often. Each template has one or two sentences on when to reach for it
+and the one thing to get right. Runnable, tested versions of every
+template are in <a href="code.html?file=code/appendix/AppendixC_Templates.java" title="Open in Code Explorer"><code>code/appendix/AppendixC_Templates.java</code></a>.</p>
+<hr />
+<h2 id="imports-and-declarations">1. Imports and declarations</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">java</span><span class="op">.</span><span class="im">util</span><span class="op">.*;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">java</span><span class="op">.</span><span class="im">util</span><span class="op">.</span><span class="im">function</span><span class="op">.*;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">java</span><span class="op">.</span><span class="im">util</span><span class="op">.</span><span class="im">stream</span><span class="op">.*;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> freq <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;&gt;</span> multi <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> ordered <span class="op">=</span> <span class="kw">new</span> <span class="bu">LinkedHashMap</span><span class="op">&lt;&gt;();</span>                  <span class="co">// insertion order</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">TreeMap</span><span class="op">&lt;</span><span class="bu">Long</span><span class="op">,</span> <span class="bu">String</span><span class="op">&gt;</span> byTime <span class="op">=</span> <span class="kw">new</span> <span class="bu">TreeMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">Set</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> seen <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashSet</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">TreeSet</span><span class="op">&lt;</span>Item<span class="op">&gt;</span> ranked <span class="op">=</span> <span class="kw">new</span> <span class="bu">TreeSet</span><span class="op">&lt;&gt;(</span>ORDER<span class="op">);</span>                           <span class="co">// ORDER must end with a unique key</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">Deque</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> stack <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayDeque</span><span class="op">&lt;&gt;();</span>                             <span class="co">// push/pop/peek</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">Deque</span><span class="op">&lt;</span><span class="dt">int</span><span class="op">[]&gt;</span> queue <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayDeque</span><span class="op">&lt;&gt;();</span>                               <span class="co">// offer/poll/peek</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">PriorityQueue</span><span class="op">&lt;</span><span class="dt">int</span><span class="op">[]&gt;</span> minHeap <span class="op">=</span> <span class="kw">new</span> <span class="bu">PriorityQueue</span><span class="op">&lt;&gt;(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingInt</span><span class="op">(</span>x <span class="op">-&gt;</span> x<span class="op">[</span><span class="dv">0</span><span class="op">]));</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">PriorityQueue</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> maxHeap <span class="op">=</span> <span class="kw">new</span> <span class="bu">PriorityQueue</span><span class="op">&lt;&gt;(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">reverseOrder</span><span class="op">());</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="bu">Point</span><span class="op">(</span><span class="dt">int</span> x<span class="op">,</span> <span class="dt">int</span> y<span class="op">)</span> <span class="op">{}</span>                                          <span class="co">// value-semantics key</span></span></code></pre></div>
+<h2 id="idioms">2. Idioms</h2>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>freq<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>k<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>freq<span class="op">.</span><span class="fu">getOrDefault</span><span class="op">(</span>k<span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>multi<span class="op">.</span><span class="fu">computeIfAbsent</span><span class="op">(</span>k<span class="op">,</span> x <span class="op">-&gt;</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;()).</span><span class="fu">add</span><span class="op">(</span>v<span class="op">);</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>freq<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>k<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="op">(</span>o<span class="op">,</span> d<span class="op">)</span> <span class="op">-&gt;</span> o <span class="op">+</span> d <span class="op">==</span> <span class="dv">0</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> o <span class="op">+</span> d<span class="op">);</span>                <span class="co">// decrement and remove at zero</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>map<span class="op">.</span><span class="fu">entrySet</span><span class="op">().</span><span class="fu">removeIf</span><span class="op">(</span>e <span class="op">-&gt;</span> e<span class="op">.</span><span class="fu">getValue</span><span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>list<span class="op">.</span><span class="fu">removeIf</span><span class="op">(</span>x <span class="op">-&gt;</span> x <span class="op">&lt;</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">Collections</span><span class="op">.</span><span class="fu">reverse</span><span class="op">(</span>list<span class="op">);</span> <span class="bu">Collections</span><span class="op">.</span><span class="fu">swap</span><span class="op">(</span>list<span class="op">,</span> i<span class="op">,</span> j<span class="op">);</span> <span class="bu">Collections</span><span class="op">.</span><span class="fu">frequency</span><span class="op">(</span>list<span class="op">,</span> x<span class="op">);</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">Collections</span><span class="op">.</span><span class="fu">max</span><span class="op">(</span>coll<span class="op">,</span> cmp<span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span><span class="op">.</span><span class="fu">join</span><span class="op">(</span><span class="st">&quot;,&quot;</span><span class="op">,</span> parts<span class="op">);</span> s<span class="op">.</span><span class="fu">split</span><span class="op">(</span><span class="st">&quot;,&quot;</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">);</span> s<span class="op">.</span><span class="fu">toCharArray</span><span class="op">();</span> <span class="kw">new</span> <span class="bu">String</span><span class="op">(</span>chars<span class="op">);</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>sb<span class="op">.</span><span class="fu">append</span><span class="op">(</span>x<span class="op">);</span> sb<span class="op">.</span><span class="fu">insert</span><span class="op">(</span><span class="dv">0</span><span class="op">,</span> x<span class="op">);</span> sb<span class="op">.</span><span class="fu">reverse</span><span class="op">();</span> sb<span class="op">.</span><span class="fu">setLength</span><span class="op">(</span>sb<span class="op">.</span><span class="fu">length</span><span class="op">()</span> <span class="op">-</span> <span class="dv">1</span><span class="op">);</span> sb<span class="op">.</span><span class="fu">charAt</span><span class="op">(</span>i<span class="op">);</span> sb<span class="op">.</span><span class="fu">deleteCharAt</span><span class="op">(</span>i<span class="op">);</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">Integer</span><span class="op">.</span><span class="fu">parseInt</span><span class="op">(</span>s<span class="op">);</span> <span class="bu">Long</span><span class="op">.</span><span class="fu">parseLong</span><span class="op">(</span>s<span class="op">);</span> <span class="bu">String</span><span class="op">.</span><span class="fu">valueOf</span><span class="op">(</span>n<span class="op">);</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">toBinaryString</span><span class="op">(</span>n<span class="op">);</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">bitCount</span><span class="op">(</span>n<span class="op">);</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span> <span class="op">/</span> min <span class="op">/</span> abs <span class="op">/</span> floorMod <span class="op">/</span> addExact <span class="op">/</span> multiplyExact<span class="op">;</span>  <span class="dt">long</span> mid <span class="op">=</span> lo <span class="op">+</span> <span class="op">(</span>hi <span class="op">-</span> lo<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">Arrays</span><span class="op">.</span><span class="fu">fill</span><span class="op">(</span>a<span class="op">,</span> v<span class="op">);</span> <span class="bu">Arrays</span><span class="op">.</span><span class="fu">sort</span><span class="op">(</span>a<span class="op">);</span> <span class="bu">Arrays</span><span class="op">.</span><span class="fu">sort</span><span class="op">(</span>a2d<span class="op">,</span> <span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingInt</span><span class="op">(</span>r <span class="op">-&gt;</span> r<span class="op">[</span><span class="dv">0</span><span class="op">]));</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">Arrays</span><span class="op">.</span><span class="fu">copyOfRange</span><span class="op">(</span>a<span class="op">,</span> i<span class="op">,</span> j<span class="op">);</span> <span class="bu">Arrays</span><span class="op">.</span><span class="fu">asList</span><span class="op">(</span><span class="kw">...</span><span class="op">);</span> <span class="bu">Arrays</span><span class="op">.</span><span class="fu">stream</span><span class="op">(</span>a<span class="op">).</span><span class="fu">sum</span><span class="op">();</span> <span class="bu">Arrays</span><span class="op">.</span><span class="fu">equals</span><span class="op">(</span>a<span class="op">,</span> b<span class="op">);</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>IntStream<span class="op">.</span><span class="fu">range</span><span class="op">(</span><span class="dv">0</span><span class="op">,</span> n<span class="op">).</span><span class="fu">boxed</span><span class="op">().</span><span class="fu">toList</span><span class="op">();</span>  list<span class="op">.</span><span class="fu">stream</span><span class="op">().</span><span class="fu">mapToInt</span><span class="op">(</span><span class="bu">Integer</span><span class="op">::</span>intValue<span class="op">).</span><span class="fu">toArray</span><span class="op">();</span></span></code></pre></div>
+<h2 id="comparators">3. Comparators</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Comparator</span><span class="op">&lt;</span>T<span class="op">&gt;</span> c <span class="op">=</span> <span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingInt</span><span class="op">(</span>T<span class="op">::</span>priority<span class="op">).</span><span class="fu">reversed</span><span class="op">()</span>     <span class="co">// DESC on priority only</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">thenComparingLong</span><span class="op">(</span>T<span class="op">::</span>createdAt<span class="op">)</span>                               <span class="co">// ASC</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">thenComparing</span><span class="op">(</span>T<span class="op">::</span>id<span class="op">);</span>                                         <span class="co">// unique tie-break</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparing</span><span class="op">(</span>T<span class="op">::</span>name<span class="op">,</span> <span class="bu">Comparator</span><span class="op">.</span><span class="fu">reverseOrder</span><span class="op">());</span>              <span class="co">// DESC on one key, explicitly</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">Entry</span><span class="op">.&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span><span class="fu">comparingByValue</span><span class="op">(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">reverseOrder</span><span class="op">())</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">thenComparing</span><span class="op">(</span><span class="bu">Map</span><span class="op">.</span><span class="fu">Entry</span><span class="op">.</span><span class="fu">comparingByKey</span><span class="op">());</span>                    <span class="co">// count DESC, key ASC</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>a<span class="op">,</span> b<span class="op">)</span> <span class="op">-&gt;</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>a<span class="op">[</span><span class="dv">0</span><span class="op">],</span> b<span class="op">[</span><span class="dv">0</span><span class="op">]);</span>                                 <span class="co">// never a[0] - b[0]</span></span></code></pre></div>
+<h2 id="treemap-treeset-navigation">4. TreeMap / TreeSet navigation</h2>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Call</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>floorKey(k)</code> / <code>floorEntry(k)</code></td>
+<td>greatest ≤ k, or null</td>
+</tr>
+<tr>
+<td><code>lowerKey(k)</code></td>
+<td>greatest &lt; k, or null</td>
+</tr>
+<tr>
+<td><code>ceilingKey(k)</code></td>
+<td>least ≥ k, or null</td>
+</tr>
+<tr>
+<td><code>higherKey(k)</code></td>
+<td>least &gt; k, or null</td>
+</tr>
+<tr>
+<td><code>firstKey()</code> / <code>lastKey()</code></td>
+<td>min / max (throw if empty)</td>
+</tr>
+<tr>
+<td><code>firstEntry()</code> / <code>pollFirstEntry()</code></td>
+<td>min entry / remove the min (null if empty)</td>
+</tr>
+<tr>
+<td><code>headMap(k)</code> / <code>headMap(k, true)</code></td>
+<td>view of keys &lt; k / ≤ k</td>
+</tr>
+<tr>
+<td><code>tailMap(k)</code> / <code>tailMap(k, false)</code></td>
+<td>view of keys ≥ k / &gt; k</td>
+</tr>
+<tr>
+<td><code>subMap(a, b)</code></td>
+<td>view of keys in [a, b)</td>
+</tr>
+<tr>
+<td><code>descendingMap()</code> / <code>descendingSet()</code></td>
+<td>reverse-order view</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="deque">5. Deque</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Head</th>
+<th>Tail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert</td>
+<td><code>offerFirst</code>, <code>push</code></td>
+<td><code>offerLast</code>, <code>offer</code></td>
+</tr>
+<tr>
+<td>Remove</td>
+<td><code>pollFirst</code>, <code>poll</code>, <code>pop</code> (throws
+if empty)</td>
+<td><code>pollLast</code></td>
+</tr>
+<tr>
+<td>Examine</td>
+<td><code>peekFirst</code>, <code>peek</code></td>
+<td><code>peekLast</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="templates">6. Templates</h2>
+<h3 id="binary-search-first-index-where-the-predicate-is-true">Binary
+search: first index where the predicate is true</h3>
+<p>Use it whenever the answer is the boundary between “no” and “yes”: a
+lower or upper bound in a sorted array, or the smallest feasible
+capacity, speed or time (binary search on the answer). The predicate
+must be false, false, …, true, true across the range. The loop keeps the
+answer inside <code>[lo, hi]</code>, where <code>hi</code> itself stands
+for “no index is true”: a true <code>mid</code> may be the answer, so
+<code>hi = mid</code>; a false one cannot, so <code>lo = mid + 1</code>.
+It ends when <code>lo == hi</code>, pointing at the first true index.
+(Day 5.)</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> First index in <span class="co">[</span>lo<span class="co">,</span> hi<span class="co">)</span> where pred is true<span class="co">,</span> or hi if none<span class="co">.</span> pred must be F<span class="co">..</span>F T<span class="co">..</span>T<span class="co">. */</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">firstTrue</span><span class="op">(</span><span class="dt">int</span> lo<span class="op">,</span> <span class="dt">int</span> hi<span class="op">,</span> java<span class="op">.</span><span class="fu">util</span><span class="op">.</span><span class="fu">function</span><span class="op">.</span><span class="fu">IntPredicate</span> pred<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>lo <span class="op">&lt;</span> hi<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> mid <span class="op">=</span> lo <span class="op">+</span> <span class="op">(</span>hi <span class="op">-</span> lo<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>pred<span class="op">.</span><span class="fu">test</span><span class="op">(</span>mid<span class="op">))</span> hi <span class="op">=</span> mid<span class="op">;</span> <span class="cf">else</span> lo <span class="op">=</span> mid <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> lo<span class="op">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">// lower bound: firstTrue(0, a.length, i -&gt; a[i] &gt;= x)</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">// upper bound: firstTrue(0, a.length, i -&gt; a[i] &gt;  x)</span></span></code></pre></div>
+<h3 id="sliding-window-variable-size">Sliding window (variable
+size)</h3>
+<p>Use it for the longest or shortest contiguous stretch that satisfies
+a condition. Grow the window on the right. While the window is invalid,
+shrink it from the left. Record the answer only when the window is
+valid. It works only if shrinking the window can never make an invalid
+window valid again. With negative numbers in a sum constraint, it fails;
+use prefix sums instead. (Day 3.)</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Longest window with at most k distinct values<span class="co">. </span>Expand right<span class="co">;</span> shrink left while invalid<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">longestAtMostKDistinct</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> a<span class="op">,</span> <span class="dt">int</span> k<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> inWindow <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> best <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> left <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> right <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> right <span class="op">&lt;</span> a<span class="op">.</span><span class="fu">length</span><span class="op">;</span> right<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        inWindow<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>a<span class="op">[</span>right<span class="op">],</span> <span class="dv">1</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span>inWindow<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">&gt;</span> k<span class="op">)</span> <span class="op">{</span>                                   <span class="co">// invalid -&gt; shrink</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>            inWindow<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>a<span class="op">[</span>left<span class="op">],</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="op">(</span>o<span class="op">,</span> d<span class="op">)</span> <span class="op">-&gt;</span> o <span class="op">+</span> d <span class="op">==</span> <span class="dv">0</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> o <span class="op">+</span> d<span class="op">);</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            left<span class="op">++;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        best <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span><span class="op">(</span>best<span class="op">,</span> right <span class="op">-</span> left <span class="op">+</span> <span class="dv">1</span><span class="op">);</span>                        <span class="co">// valid -&gt; record</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> best<span class="op">;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="prefix-sums-hashmap">Prefix sums + HashMap</h3>
+<p>Use it to count or find subarrays whose sum is exactly k, especially
+when values can be negative. A subarray ending here sums to k exactly
+when an earlier prefix equals <code>prefix - k</code>, so count earlier
+prefixes in a map. Seed the map with the empty prefix
+<code>0 → 1</code>. (Day 2.)</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Number of contiguous subarrays summing to k <span class="co">(</span>works with negatives<span class="co">). */</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">countSubarraysWithSum</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> a<span class="op">,</span> <span class="dt">int</span> k<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">Long</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">&gt;</span> seen <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    seen<span class="op">.</span><span class="fu">put</span><span class="op">(</span><span class="dv">0L</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span>                                                    <span class="co">// empty prefix</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> prefix <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> count <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> a<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        prefix <span class="op">+=</span> x<span class="op">;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        count <span class="op">+=</span> seen<span class="op">.</span><span class="fu">getOrDefault</span><span class="op">(</span>prefix <span class="op">-</span> k<span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        seen<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>prefix<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count<span class="op">;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="merge-intervals">Merge intervals</h3>
+<p>Sort by start. Then either extend the last merged interval (when the
+next one starts before or at its end) or start a new one. Decide up
+front whether touching intervals count as overlapping. (Day 3.)</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span><span class="dt">int</span><span class="op">[]&gt;</span> <span class="fu">mergeIntervals</span><span class="op">(</span><span class="dt">int</span><span class="op">[][]</span> intervals<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">[][]</span> sorted <span class="op">=</span> intervals<span class="op">.</span><span class="fu">clone</span><span class="op">();</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Arrays</span><span class="op">.</span><span class="fu">sort</span><span class="op">(</span>sorted<span class="op">,</span> <span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingInt</span><span class="op">(</span>iv <span class="op">-&gt;</span> iv<span class="op">[</span><span class="dv">0</span><span class="op">]));</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="dt">int</span><span class="op">[]&gt;</span> out <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span><span class="op">[]</span> iv <span class="op">:</span> sorted<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span>out<span class="op">.</span><span class="fu">isEmpty</span><span class="op">()</span> <span class="op">&amp;&amp;</span> iv<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">&lt;=</span> out<span class="op">.</span><span class="fu">get</span><span class="op">(</span>out<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">-</span> <span class="dv">1</span><span class="op">)[</span><span class="dv">1</span><span class="op">])</span> <span class="op">{</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>            <span class="dt">int</span><span class="op">[]</span> last <span class="op">=</span> out<span class="op">.</span><span class="fu">get</span><span class="op">(</span>out<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>            last<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span><span class="op">(</span>last<span class="op">[</span><span class="dv">1</span><span class="op">],</span> iv<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>            out<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="dt">int</span><span class="op">[]{</span>iv<span class="op">[</span><span class="dv">0</span><span class="op">],</span> iv<span class="op">[</span><span class="dv">1</span><span class="op">]});</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out<span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="monotonic-stack">Monotonic stack</h3>
+<p>Use it for “next greater” or “next smaller” questions. The stack
+holds indices whose answer isn’t known yet, with values non-increasing
+from bottom to top. Each new element resolves every smaller element it
+pops. Each index is pushed and popped at most once, so the whole pass is
+O(n). (Day 4.)</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> For each i<span class="co">,</span> index of the next strictly greater element<span class="co">,</span> or <span class="co">-1. */</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span><span class="op">[]</span> <span class="fu">nextGreater</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> a<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">[]</span> next <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span>a<span class="op">.</span><span class="fu">length</span><span class="op">];</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Arrays</span><span class="op">.</span><span class="fu">fill</span><span class="op">(</span>next<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Deque</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> stack <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayDeque</span><span class="op">&lt;&gt;();</span>                          <span class="co">// indices, values decreasing</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> a<span class="op">.</span><span class="fu">length</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(!</span>stack<span class="op">.</span><span class="fu">isEmpty</span><span class="op">()</span> <span class="op">&amp;&amp;</span> a<span class="op">[</span>stack<span class="op">.</span><span class="fu">peek</span><span class="op">()]</span> <span class="op">&lt;</span> a<span class="op">[</span>i<span class="op">])</span> next<span class="op">[</span>stack<span class="op">.</span><span class="fu">pop</span><span class="op">()]</span> <span class="op">=</span> i<span class="op">;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        stack<span class="op">.</span><span class="fu">push</span><span class="op">(</span>i<span class="op">);</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> next<span class="op">;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="top-k-with-a-size-k-heap">Top-k with a size-k heap</h3>
+<p>To keep the k <em>largest</em>, use a <em>min</em>-heap of size k.
+Its head is the weakest of the current top k, and it’s the one evicted
+when something better arrives. That gives O(n log k) time and O(k)
+space, and it works on streams. (Days 2 and 5.)</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> k largest values<span class="co">,</span> largest first<span class="co">. </span>Heap head <span class="co">=</span> worst kept<span class="co">.</span> O<span class="co">(</span>n log k<span class="co">).</span> <span class="co">*/</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">topK</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> a<span class="op">,</span> <span class="dt">int</span> k<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">PriorityQueue</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> heap <span class="op">=</span> <span class="kw">new</span> <span class="bu">PriorityQueue</span><span class="op">&lt;&gt;();</span>                <span class="co">// min-heap</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> x <span class="op">:</span> a<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        heap<span class="op">.</span><span class="fu">offer</span><span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>heap<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">&gt;</span> k<span class="op">)</span> heap<span class="op">.</span><span class="fu">poll</span><span class="op">();</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> out <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span>heap<span class="op">);</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    out<span class="op">.</span><span class="fu">sort</span><span class="op">(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">reverseOrder</span><span class="op">());</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out<span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="value-as-of-time-t-floor-lookup">“Value as of time t” (floor
+lookup)</h3>
+<p>Keep each key’s history in a <code>TreeMap</code> from time to value.
+<code>floorEntry(t)</code> returns the latest write at or before t in
+O(log n). Check for <code>null</code>, which means nothing had been
+written yet. (Day 5.)</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> <span class="co">&quot;</span>Value as of time t<span class="co">&quot;:</span> latest write at or before t<span class="co">. */</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="kw">class</span> Versioned<span class="op">&lt;</span>V<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">TreeMap</span><span class="op">&lt;</span><span class="bu">Long</span><span class="op">,</span> V<span class="op">&gt;&gt;</span> history <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">put</span><span class="op">(</span><span class="bu">String</span> key<span class="op">,</span> <span class="dt">long</span> time<span class="op">,</span> V value<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        history<span class="op">.</span><span class="fu">computeIfAbsent</span><span class="op">(</span>key<span class="op">,</span> k <span class="op">-&gt;</span> <span class="kw">new</span> <span class="bu">TreeMap</span><span class="op">&lt;&gt;()).</span><span class="fu">put</span><span class="op">(</span>time<span class="op">,</span> value<span class="op">);</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    V <span class="fu">get</span><span class="op">(</span><span class="bu">String</span> key<span class="op">,</span> <span class="dt">long</span> time<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">TreeMap</span><span class="op">&lt;</span><span class="bu">Long</span><span class="op">,</span> V<span class="op">&gt;</span> versions <span class="op">=</span> history<span class="op">.</span><span class="fu">get</span><span class="op">(</span>key<span class="op">);</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>versions <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Map</span><span class="op">.</span><span class="fu">Entry</span><span class="op">&lt;</span><span class="bu">Long</span><span class="op">,</span> V<span class="op">&gt;</span> e <span class="op">=</span> versions<span class="op">.</span><span class="fu">floorEntry</span><span class="op">(</span>time<span class="op">);</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> e <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> e<span class="op">.</span><span class="fu">getValue</span><span class="op">();</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="bfs-on-a-grid-levels-steps">BFS on a grid (levels = steps)</h3>
+<p>Use it for the fewest steps in an unweighted grid or graph. Mark a
+cell visited when you enqueue it, not when you dequeue it. Process the
+queue one level at a time, so the level count is the distance. (Day
+7.)</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="dt">int</span><span class="op">[][]</span> DIRS <span class="op">=</span> <span class="op">{{</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span> <span class="op">{-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">},</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">},</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">}};</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Fewest steps from <span class="co">(</span>sr<span class="co">,</span>sc<span class="co">)</span> to <span class="co">(</span>tr<span class="co">,</span>tc<span class="co">)</span> through cells <span class="co">==</span> <span class="co">0;</span> <span class="co">-1</span> if unreachable<span class="co">. */</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">shortestPath</span><span class="op">(</span><span class="dt">int</span><span class="op">[][]</span> grid<span class="op">,</span> <span class="dt">int</span> sr<span class="op">,</span> <span class="dt">int</span> sc<span class="op">,</span> <span class="dt">int</span> tr<span class="op">,</span> <span class="dt">int</span> tc<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> rows <span class="op">=</span> grid<span class="op">.</span><span class="fu">length</span><span class="op">,</span> cols <span class="op">=</span> grid<span class="op">[</span><span class="dv">0</span><span class="op">].</span><span class="fu">length</span><span class="op">;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>grid<span class="op">[</span>sr<span class="op">][</span>sc<span class="op">]</span> <span class="op">!=</span> <span class="dv">0</span> <span class="op">||</span> grid<span class="op">[</span>tr<span class="op">][</span>tc<span class="op">]</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span><span class="op">[][]</span> seen <span class="op">=</span> <span class="kw">new</span> <span class="dt">boolean</span><span class="op">[</span>rows<span class="op">][</span>cols<span class="op">];</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Deque</span><span class="op">&lt;</span><span class="dt">int</span><span class="op">[]&gt;</span> queue <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayDeque</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    queue<span class="op">.</span><span class="fu">offer</span><span class="op">(</span><span class="kw">new</span> <span class="dt">int</span><span class="op">[]{</span>sr<span class="op">,</span> sc<span class="op">});</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    seen<span class="op">[</span>sr<span class="op">][</span>sc<span class="op">]</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span>                                                <span class="co">// mark on ENQUEUE</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> steps <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="op">!</span>queue<span class="op">.</span><span class="fu">isEmpty</span><span class="op">();</span> steps<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> n <span class="op">=</span> queue<span class="op">.</span><span class="fu">size</span><span class="op">();</span> n <span class="op">&gt;</span> <span class="dv">0</span><span class="op">;</span> n<span class="op">--)</span> <span class="op">{</span>                        <span class="co">// one BFS level</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>            <span class="dt">int</span><span class="op">[]</span> cur <span class="op">=</span> queue<span class="op">.</span><span class="fu">poll</span><span class="op">();</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>cur<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">==</span> tr <span class="op">&amp;&amp;</span> cur<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">==</span> tc<span class="op">)</span> <span class="cf">return</span> steps<span class="op">;</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span><span class="op">[]</span> d <span class="op">:</span> DIRS<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>                <span class="dt">int</span> r <span class="op">=</span> cur<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+</span> d<span class="op">[</span><span class="dv">0</span><span class="op">],</span> c <span class="op">=</span> cur<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">+</span> d<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>r <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> c <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> r <span class="op">&gt;=</span> rows <span class="op">||</span> c <span class="op">&gt;=</span> cols <span class="op">||</span> seen<span class="op">[</span>r<span class="op">][</span>c<span class="op">]</span> <span class="op">||</span> grid<span class="op">[</span>r<span class="op">][</span>c<span class="op">]</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>                seen<span class="op">[</span>r<span class="op">][</span>c<span class="op">]</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>                queue<span class="op">.</span><span class="fu">offer</span><span class="op">(</span><span class="kw">new</span> <span class="dt">int</span><span class="op">[]{</span>r<span class="op">,</span> c<span class="op">});</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="topological-sort-kahns-algorithm">Topological sort (Kahn’s
+algorithm)</h3>
+<p>Use it to order tasks with dependencies. Repeatedly take a task with
+no remaining prerequisites, and “remove” its outgoing edges by
+decrementing its successors’ in-degrees. If some tasks are never taken,
+the dependencies contain a cycle. (Day 7.)</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Kahn<span class="co">&#39;</span>s algorithm<span class="co">.</span> edges<span class="co">[</span>i<span class="co">]</span> <span class="co">=</span> <span class="co">{</span>before<span class="co">,</span> after<span class="co">}. </span>Returns an order<span class="co">,</span> or empty list if a cycle exists<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> <span class="fu">topoOrder</span><span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span><span class="op">[][]</span> edges<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;&gt;</span> out <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> out<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;());</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">[]</span> indegree <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span>n<span class="op">];</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span><span class="op">[]</span> e <span class="op">:</span> edges<span class="op">)</span> <span class="op">{</span> out<span class="op">.</span><span class="fu">get</span><span class="op">(</span>e<span class="op">[</span><span class="dv">0</span><span class="op">]).</span><span class="fu">add</span><span class="op">(</span>e<span class="op">[</span><span class="dv">1</span><span class="op">]);</span> indegree<span class="op">[</span>e<span class="op">[</span><span class="dv">1</span><span class="op">]]++;</span> <span class="op">}</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Deque</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> ready <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayDeque</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="cf">if</span> <span class="op">(</span>indegree<span class="op">[</span>i<span class="op">]</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> ready<span class="op">.</span><span class="fu">offer</span><span class="op">(</span>i<span class="op">);</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> order <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(!</span>ready<span class="op">.</span><span class="fu">isEmpty</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> u <span class="op">=</span> ready<span class="op">.</span><span class="fu">poll</span><span class="op">();</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>        order<span class="op">.</span><span class="fu">add</span><span class="op">(</span>u<span class="op">);</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> v <span class="op">:</span> out<span class="op">.</span><span class="fu">get</span><span class="op">(</span>u<span class="op">))</span> <span class="cf">if</span> <span class="op">(--</span>indegree<span class="op">[</span>v<span class="op">]</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> ready<span class="op">.</span><span class="fu">offer</span><span class="op">(</span>v<span class="op">);</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> order<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">==</span> n <span class="op">?</span> order <span class="op">:</span> <span class="bu">List</span><span class="op">.</span><span class="fu">of</span><span class="op">();</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="dijkstra-lazy-deletion">Dijkstra (lazy deletion)</h3>
+<p>Use it for cheapest paths with non-negative weights. Always settle
+the closest unsettled node. <code>PriorityQueue</code> can’t lower a
+priority in place, so push a new pair and skip stale pairs when they’re
+polled. (Day 7.)</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Shortest distances from src<span class="co">;</span> edges<span class="co">[</span>i<span class="co">]</span> <span class="co">=</span> <span class="co">{</span>u<span class="co">,</span> v<span class="co">,</span> w<span class="co">},</span> w <span class="co">&gt;=</span> <span class="co">0,</span> directed<span class="co">. </span>Unreachable <span class="co">=</span> Long<span class="co">.</span>MAX_VALUE<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">long</span><span class="op">[]</span> <span class="fu">dijkstra</span><span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span><span class="op">[][]</span> edges<span class="op">,</span> <span class="dt">int</span> src<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span><span class="dt">int</span><span class="op">[]&gt;&gt;</span> adj <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> adj<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;());</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span><span class="op">[]</span> e <span class="op">:</span> edges<span class="op">)</span> adj<span class="op">.</span><span class="fu">get</span><span class="op">(</span>e<span class="op">[</span><span class="dv">0</span><span class="op">]).</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="dt">int</span><span class="op">[]{</span>e<span class="op">[</span><span class="dv">1</span><span class="op">],</span> e<span class="op">[</span><span class="dv">2</span><span class="op">]});</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span><span class="op">[]</span> dist <span class="op">=</span> <span class="kw">new</span> <span class="dt">long</span><span class="op">[</span>n<span class="op">];</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Arrays</span><span class="op">.</span><span class="fu">fill</span><span class="op">(</span>dist<span class="op">,</span> <span class="bu">Long</span><span class="op">.</span><span class="fu">MAX_VALUE</span><span class="op">);</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    dist<span class="op">[</span>src<span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">PriorityQueue</span><span class="op">&lt;</span><span class="dt">long</span><span class="op">[]&gt;</span> pq <span class="op">=</span> <span class="kw">new</span> <span class="bu">PriorityQueue</span><span class="op">&lt;&gt;(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparingLong</span><span class="op">(</span>x <span class="op">-&gt;</span> x<span class="op">[</span><span class="dv">0</span><span class="op">]));</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    pq<span class="op">.</span><span class="fu">offer</span><span class="op">(</span><span class="kw">new</span> <span class="dt">long</span><span class="op">[]{</span><span class="dv">0</span><span class="op">,</span> src<span class="op">});</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(!</span>pq<span class="op">.</span><span class="fu">isEmpty</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">long</span><span class="op">[]</span> top <span class="op">=</span> pq<span class="op">.</span><span class="fu">poll</span><span class="op">();</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> u <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> top<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>top<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">&gt;</span> dist<span class="op">[</span>u<span class="op">])</span> <span class="cf">continue</span><span class="op">;</span>                                 <span class="co">// stale entry (lazy deletion)</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span><span class="op">[]</span> e <span class="op">:</span> adj<span class="op">.</span><span class="fu">get</span><span class="op">(</span>u<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>            <span class="dt">long</span> nd <span class="op">=</span> dist<span class="op">[</span>u<span class="op">]</span> <span class="op">+</span> e<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>nd <span class="op">&lt;</span> dist<span class="op">[</span>e<span class="op">[</span><span class="dv">0</span><span class="op">]])</span> <span class="op">{</span> dist<span class="op">[</span>e<span class="op">[</span><span class="dv">0</span><span class="op">]]</span> <span class="op">=</span> nd<span class="op">;</span> pq<span class="op">.</span><span class="fu">offer</span><span class="op">(</span><span class="kw">new</span> <span class="dt">long</span><span class="op">[]{</span>nd<span class="op">,</span> e<span class="op">[</span><span class="dv">0</span><span class="op">]});</span> <span class="op">}</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> dist<span class="op">;</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="union-find">Union-find</h3>
+<p>Use it for groups that merge over time, or for “are these
+connected?”. Path compression (here in the “path halving” form, which
+points each node visited by <code>find</code> at its grandparent) plus
+union by size make each operation effectively constant time.
+<code>union</code> returning <code>false</code> means the two were
+already connected, which in an undirected graph means the edge closes a
+cycle. (Day 7.)</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">final</span> <span class="kw">class</span> UnionFind <span class="op">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="dt">int</span><span class="op">[]</span> parent<span class="op">,</span> size<span class="op">;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">int</span> components<span class="op">;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">UnionFind</span><span class="op">(</span><span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        parent <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span>n<span class="op">];</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        size <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span>n<span class="op">];</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        components <span class="op">=</span> n<span class="op">;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span> parent<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> i<span class="op">;</span> size<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> <span class="fu">find</span><span class="op">(</span><span class="dt">int</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span>parent<span class="op">[</span>x<span class="op">]</span> <span class="op">!=</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>            parent<span class="op">[</span>x<span class="op">]</span> <span class="op">=</span> parent<span class="op">[</span>parent<span class="op">[</span>x<span class="op">]];</span>                              <span class="co">// path halving</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>            x <span class="op">=</span> parent<span class="op">[</span>x<span class="op">];</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> x<span class="op">;</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span> <span class="fu">union</span><span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">int</span> b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> ra <span class="op">=</span> <span class="fu">find</span><span class="op">(</span>a<span class="op">),</span> rb <span class="op">=</span> <span class="fu">find</span><span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>ra <span class="op">==</span> rb<span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>size<span class="op">[</span>ra<span class="op">]</span> <span class="op">&lt;</span> size<span class="op">[</span>rb<span class="op">])</span> <span class="op">{</span> <span class="dt">int</span> t <span class="op">=</span> ra<span class="op">;</span> ra <span class="op">=</span> rb<span class="op">;</span> rb <span class="op">=</span> t<span class="op">;</span> <span class="op">}</span>       <span class="co">// union by size</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>        parent<span class="op">[</span>rb<span class="op">]</span> <span class="op">=</span> ra<span class="op">;</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>        size<span class="op">[</span>ra<span class="op">]</span> <span class="op">+=</span> size<span class="op">[</span>rb<span class="op">];</span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>        components<span class="op">--;</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> <span class="fu">components</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> components<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="backtracking">Backtracking</h3>
+<p>Use it to enumerate all subsets, combinations or permutations. At
+each step: choose, recurse, then un-choose. Add a <em>copy</em> of the
+path to the results, never the live path. Prune branches that can’t
+succeed. (Day 8.)</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> All subsets of distinct values<span class="co">:</span> choose <span class="co">/</span> explore <span class="co">/</span> un<span class="co">-</span>choose<span class="co">. */</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;&gt;</span> <span class="fu">subsets</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> nums<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;&gt;</span> out <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">backtrack</span><span class="op">(</span>nums<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(),</span> out<span class="op">);</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out<span class="op">;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">backtrack</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> nums<span class="op">,</span> <span class="dt">int</span> start<span class="op">,</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;</span> path<span class="op">,</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">Integer</span><span class="op">&gt;&gt;</span> out<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    out<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span>path<span class="op">));</span>                                     <span class="co">// COPY the path</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> start<span class="op">;</span> i <span class="op">&lt;</span> nums<span class="op">.</span><span class="fu">length</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>        path<span class="op">.</span><span class="fu">add</span><span class="op">(</span>nums<span class="op">[</span>i<span class="op">]);</span>                                              <span class="co">// choose</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>        <span class="fu">backtrack</span><span class="op">(</span>nums<span class="op">,</span> i <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> path<span class="op">,</span> out<span class="op">);</span>                              <span class="co">// explore</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>        path<span class="op">.</span><span class="fu">remove</span><span class="op">(</span>path<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">-</span> <span class="dv">1</span><span class="op">);</span>                                   <span class="co">// un-choose</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="dynamic-programming-tabulation">Dynamic programming
+(tabulation)</h3>
+<p>Name the state, write the recurrence in terms of smaller states, set
+the base cases, fill the table in dependency order, and read the answer
+from the right cell. The example is coin change: greedy fails for coins
+{1, 3, 4} with target 6, and the table gets it right. (Day 8.)</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> Min coins to make amount<span class="co">,</span> or <span class="co">-1. </span>State<span class="co">:</span> best<span class="co">[</span>a<span class="co">]</span> <span class="co">=</span> min coins for amount a<span class="co">.</span> <span class="co">*/</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">coinChange</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> coins<span class="op">,</span> <span class="dt">int</span> amount<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">[]</span> best <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span>amount <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Arrays</span><span class="op">.</span><span class="fu">fill</span><span class="op">(</span>best<span class="op">,</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">MAX_VALUE</span><span class="op">);</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    best<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                                        <span class="co">// base case</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> a <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> a <span class="op">&lt;=</span> amount<span class="op">;</span> a<span class="op">++)</span> <span class="op">{</span>                                 <span class="co">// order: small -&gt; large</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> c <span class="op">:</span> coins<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>c <span class="op">&lt;=</span> a <span class="op">&amp;&amp;</span> best<span class="op">[</span>a <span class="op">-</span> c<span class="op">]</span> <span class="op">!=</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">MAX_VALUE</span><span class="op">)</span> best<span class="op">[</span>a<span class="op">]</span> <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span><span class="op">(</span>best<span class="op">[</span>a<span class="op">],</span> best<span class="op">[</span>a <span class="op">-</span> c<span class="op">]</span> <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> best<span class="op">[</span>amount<span class="op">]</span> <span class="op">==</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">MAX_VALUE</span> <span class="op">?</span> <span class="op">-</span><span class="dv">1</span> <span class="op">:</span> best<span class="op">[</span>amount<span class="op">];</span>       <span class="co">// answer location</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h2 id="pitfall-checklist-scan-it-before-you-say-done">7. Pitfall
+checklist (scan it before you say “done”)</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Boxed values compared with
+<code>equals</code>, not <code>==</code>.</label></li>
+<li><label><input type="checkbox" /><code>long</code> wherever a sum,
+product or timestamp could exceed 2³¹.</label></li>
+<li><label><input type="checkbox" />Comparator: no subtraction;
+<code>reversed()</code> in the right place; the chain ends with a unique
+key.</label></li>
+<li><label><input type="checkbox" />Null-safe unboxing of
+<code>map.get</code>, <code>floorKey</code> and <code>ceilingKey</code>
+results.</label></li>
+<li><label><input type="checkbox" />No mutation of an object while it is
+inside a HashMap key, HashSet, TreeSet or PriorityQueue.</label></li>
+<li><label><input type="checkbox" /><code>remove(int)</code> vs
+<code>remove(Object)</code> on
+<code>List&lt;Integer&gt;</code>.</label></li>
+<li><label><input type="checkbox" /><code>split</code> regex escaping;
+<code>-1</code> limit for CSV.</label></li>
+<li><label><input type="checkbox" />BFS marks visited on
+<strong>enqueue</strong>, not on dequeue.</label></li>
+<li><label><input type="checkbox" />Backtracking adds a
+<strong>copy</strong> of the path.</label></li>
+<li><label><input type="checkbox" />Loop bounds: <code>&lt;</code> vs
+<code>&lt;=</code>; half-open intervals
+<code>[start, end)</code>.</label></li>
+<li><label><input type="checkbox" />Empty input, a single element,
+all-equal values, and negative numbers are handled or
+stated.</label></li>
+<li><label><input type="checkbox" />Every requirement R1..Rn is ticked;
+the example is traced by hand.</label></li>
+</ul>
+
+    </div>
+    <footer class="chapter-footer">
+      <button id="complete-toggle" class="complete-toggle" type="button" data-slug="appendix-c">Mark chapter complete</button>
+      <div class="pager-grid"><a class="pager-card prev" href="appendix-b.html"><span class="pager-dir">← PREVIOUS</span><span class="pager-title">Appendix B · Recognising Patterns: From Problem Signals to Techniques</span></a><div></div></div>
+    </footer>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list"><li><a class="toc-h2" href="#imports-and-declarations">1. Imports and declarations</a></li>
+<li><a class="toc-h2" href="#idioms">2. Idioms</a></li>
+<li><a class="toc-h2" href="#comparators">3. Comparators</a></li>
+<li><a class="toc-h2" href="#treemap-treeset-navigation">4. TreeMap / TreeSet navigation</a></li>
+<li><a class="toc-h2" href="#deque">5. Deque</a></li>
+<li><a class="toc-h2" href="#templates">6. Templates</a></li>
+<li><a class="toc-h3" href="#binary-search-first-index-where-the-predicate-is-true">Binary
+search: first index where the predicate is true</a></li>
+<li><a class="toc-h3" href="#sliding-window-variable-size">Sliding window (variable
+size)</a></li>
+<li><a class="toc-h3" href="#prefix-sums-hashmap">Prefix sums + HashMap</a></li>
+<li><a class="toc-h3" href="#merge-intervals">Merge intervals</a></li>
+<li><a class="toc-h3" href="#monotonic-stack">Monotonic stack</a></li>
+<li><a class="toc-h3" href="#top-k-with-a-size-k-heap">Top-k with a size-k heap</a></li>
+<li><a class="toc-h3" href="#value-as-of-time-t-floor-lookup">“Value as of time t” (floor
+lookup)</a></li>
+<li><a class="toc-h3" href="#bfs-on-a-grid-levels-steps">BFS on a grid (levels = steps)</a></li>
+<li><a class="toc-h3" href="#topological-sort-kahns-algorithm">Topological sort (Kahn’s
+algorithm)</a></li>
+<li><a class="toc-h3" href="#dijkstra-lazy-deletion">Dijkstra (lazy deletion)</a></li>
+<li><a class="toc-h3" href="#union-find">Union-find</a></li>
+<li><a class="toc-h3" href="#backtracking">Backtracking</a></li>
+<li><a class="toc-h3" href="#dynamic-programming-tabulation">Dynamic programming
+(tabulation)</a></li>
+<li><a class="toc-h2" href="#pitfall-checklist-scan-it-before-you-say-done">7. Pitfall
+checklist (scan it before you say “done”)</a></li></ul>
+  </aside>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

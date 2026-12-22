@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home · Practical Problem Solving in Java</title>
+  <meta name="description" content="A 10-Day Course in Problem Solving with Java — interactive textbook, 143 runnable Java files, PDF/EPUB, and companion video series." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/videos.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">PS/Java</span>
+        <span>Problem Solving in Java</span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link active" href="index.html">Course</a>
+      <a class="nav-link " href="day-01.html">Chapters</a>
+      <a class="nav-link " href="code.html">Code Explorer (143)</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.pdf" target="_blank">PDF</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.epub">EPUB</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" aria-label="Search">
+        <span>🔍 Search…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Dark/Light Theme">☀️</button>
+    </div>
+  </div>
+</header>
+<div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search course">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input id="search-input" type="search" placeholder="Search chapters, patterns, algorithms, or Java files…" autocomplete="off" />
+      <kbd style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">ESC</kbd>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+
+<main class="container">
+  <section class="hero">
+    <span class="hero-kicker">COMPLETE 10-DAY COURSE · BOOK + VIDEO + 143 JAVA SOLUTIONS</span>
+    <h1>Practical Problem Solving in <span class="gradient-text">Java</span></h1>
+    <p class="hero-sub">
+      Data structures, algorithms, invariants, and real product-flavoured interview problems — packaged as an interactive web textbook, downloadable PDF &amp; EPUB, and 143 standalone runnable Java files.
+    </p>
+    <div class="hero-cta-row">
+      <a class="btn-primary" href="day-01.html">Start Day 1 →</a>
+      <a class="btn-secondary" href="code.html">☕ Browse 143 Java Solutions</a>
+      <a id="hero-playlist-btn" class="btn-secondary" href="#" target="_blank" rel="noopener" style="display:none">▶ Watch YouTube Playlist</a>
+      <a class="btn-secondary" href="downloads/problem-solving-with-java.pdf" target="_blank">📄 Download PDF</a>
+      <a class="btn-secondary" href="downloads/problem-solving-with-java.epub">📘 EPUB</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">10 Days</div><div class="stat-label">+ 3 Quick-Reference Appendices</div></div>
+      <div class="stat-card"><div class="stat-num">143</div><div class="stat-label">Runnable Java 21 Programs</div></div>
+      <div class="stat-card"><div class="stat-num">179</div><div class="stat-label">Interactive Hints &amp; Solutions</div></div>
+      <div class="stat-card"><div class="stat-num">11 Videos</div><div class="stat-label">Companion 1080p Course Lessons</div></div>
+    </div>
+  </section>
+
+  <section class="progress-banner" aria-label="Study progress">
+    <div>
+      <div style="font-weight:800;font-size:15px">Your 10-Day Study Progress</div>
+      <div id="home-progress-text" style="font-size:13.5px;color:var(--text-muted)">0 / 10 Days completed (0%)</div>
+    </div>
+    <div class="progress-track"><div id="home-progress-fill" class="progress-fill"></div></div>
+  </section>
+
+  <div class="section-head">
+    <h2>10-Day Curriculum</h2>
+    <p>Each day combines first-principles theory, hand-traced examples, practice hints, and runnable Java code.</p>
+  </div>
+  <section class="syllabus-grid">
+    
+      <a class="day-card" href="day-01.html" data-chapter-slug="day-01">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day01-ep01.png" alt="Day 01 — The Interview Playbook &amp; the Java Toolkit" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 01</span><span>2 JAVA FILES</span></div>
+          <div class="day-card-title">The Interview Playbook &amp; the Java Toolkit</div>
+          <div class="day-card-desc">60-minute execution map, requirements block, hand-tracing, Big-O arithmetic &amp; Java fluency traps.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day01/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-02.html" data-chapter-slug="day-02">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day02-ep01.png" alt="Day 02 — Arrays, Strings &amp; Hashing" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 02</span><span>15 JAVA FILES</span></div>
+          <div class="day-card-title">Arrays, Strings &amp; Hashing</div>
+          <div class="day-card-desc">Contiguous arrays, immutable Strings, HashMap internals, equals/hashCode &amp; 7 hash/prefix patterns.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day02/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-03.html" data-chapter-slug="day-03">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day03-ep01.png" alt="Day 03 — Two Pointers, Sliding Windows &amp; Intervals" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 03</span><span>17 JAVA FILES</span></div>
+          <div class="day-card-title">Two Pointers, Sliding Windows &amp; Intervals</div>
+          <div class="day-card-desc">Three two-pointer shapes, monotonic sliding windows, Minimum Window Substring, intervals &amp; sweep line.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day03/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-04.html" data-chapter-slug="day-04">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day04-ep01.png" alt="Day 04 — Stacks, Queues, Monotonic Structures &amp; Linked Lists" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 04</span><span>20 JAVA FILES</span></div>
+          <div class="day-card-title">Stacks, Queues, Monotonic Structures &amp; Linked Lists</div>
+          <div class="day-card-desc">ArrayDeque, amortised O(n) monotonic stacks/deques, pointer reversal, Floyd&#x27;s cycle &amp; O(1) LRU cache.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day04/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-05.html" data-chapter-slug="day-05">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day05-ep01.png" alt="Day 05 — Heaps, Sorting, Binary Search &amp; Ordered Maps" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 05</span><span>19 JAVA FILES</span></div>
+          <div class="day-card-title">Heaps, Sorting, Binary Search &amp; Ordered Maps</div>
+          <div class="day-card-desc">PriorityQueue shapes, k-way merge, two-heap median, firstTrue binary search on answer &amp; TreeMap.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day05/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-06.html" data-chapter-slug="day-06">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day06-ep01.png" alt="Day 06 — Trees, Tries &amp; Recursion" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 06</span><span>18 JAVA FILES</span></div>
+          <div class="day-card-title">Trees, Tries &amp; Recursion</div>
+          <div class="day-card-desc">Recursion by contract, DFS/BFS orders, inherited BST bounds, LCA, flat-row trees, Tries &amp; serialization.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day06/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-07.html" data-chapter-slug="day-07">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day07-ep01.png" alt="Day 07 — Graphs" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 07</span><span>16 JAVA FILES</span></div>
+          <div class="day-card-title">Graphs</div>
+          <div class="day-card-desc">Graph disguises, BFS rings, multi-source grid BFS, 3-colour DFS, Kahn topo sort, Dijkstra &amp; Union-Find.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day07/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-08.html" data-chapter-slug="day-08">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day08-ep01.png" alt="Day 08 — Backtracking &amp; Dynamic Programming" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 08</span><span>18 JAVA FILES</span></div>
+          <div class="day-card-title">Backtracking &amp; Dynamic Programming</div>
+          <div class="day-card-desc">Choose/explore/un-choose pruning, 5-step DP method, loop-order rules, LIS patience sorting &amp; Edit Distance.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day08/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-09.html" data-chapter-slug="day-09">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day09-ep01.png" alt="Day 09 — Practical, Product-Flavoured Problems" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 09</span><span>14 JAVA FILES</span></div>
+          <div class="day-card-title">Practical, Product-Flavoured Problems</div>
+          <div class="day-card-desc">11 recurring product shapes, SnoozeBoard, Conversation Router, Rate Limiters, Undo-Log KV &amp; SLA Monitor.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day09/</span></div>
+        </div>
+      </a>
+      <a class="day-card" href="day-10.html" data-chapter-slug="day-10">
+        <div class="day-card-thumb">
+          <img src="assets/thumbs/day10-ep01.png" alt="Day 10 — Mock Interviews &amp; Final Review" loading="lazy" />
+          <span class="day-done-badge">✓ DONE</span>
+        </div>
+        <div class="day-card-body">
+          <div class="day-card-meta"><span>DAY 10</span><span>3 JAVA FILES</span></div>
+          <div class="day-card-title">Mock Interviews &amp; Final Review</div>
+          <div class="day-card-desc">Realistic 60-minute mock protocol, 3 full worked mocks, 10-problem cold re-solve list &amp; Day-Of checklist.</div>
+          <div class="day-card-foot"><span>Read chapter →</span><span>code/day10/</span></div>
+        </div>
+      </a>
+  </section>
+
+  <div class="section-head">
+    <h2>Reference Appendices</h2>
+    <p>Bookmark these for the evening before your interview.</p>
+  </div>
+  <section class="appendix-grid">
+    
+      <a class="appendix-card" href="appendix-a.html">
+        <span class="appendix-tag">APPENDIX A</span>
+        <div class="appendix-title">Java Collections: Guarantees, Caveats &amp; When to Use Each</div>
+        <div class="appendix-desc">Side-by-side operational complexities, edge cases, and selection rules for every Java collection.</div>
+      </a>
+      <a class="appendix-card" href="appendix-b.html">
+        <span class="appendix-tag">APPENDIX B</span>
+        <div class="appendix-title">Recognising Patterns: From Problem Signals to Techniques</div>
+        <div class="appendix-desc">Fast signal-to-structure lookup table mapping prompt phrases directly to algorithms and Java types.</div>
+      </a>
+      <a class="appendix-card" href="appendix-c.html">
+        <span class="appendix-tag">APPENDIX C</span>
+        <div class="appendix-title">Java Interview Cheat Sheet</div>
+        <div class="appendix-desc">Compact copy-ready templates, idioms, and pre-interview sanity checks.</div>
+      </a>
+  </section>
+</main>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

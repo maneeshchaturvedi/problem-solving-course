@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appendix B — Recognising Patterns: From Problem Signals to Techniques · Practical Problem Solving in Java</title>
+  <meta name="description" content="Fast signal-to-structure lookup table mapping prompt phrases directly to algorithms and Java types." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/videos.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">PS/Java</span>
+        <span>Problem Solving in Java</span>
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link " href="index.html">Course</a>
+      <a class="nav-link active" href="day-01.html">Chapters</a>
+      <a class="nav-link " href="code.html">Code Explorer (143)</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.pdf" target="_blank">PDF</a>
+      <a class="nav-link" href="downloads/problem-solving-with-java.epub">EPUB</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" type="button" aria-label="Search">
+        <span>🔍 Search…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Dark/Light Theme">☀️</button>
+    </div>
+  </div>
+</header>
+<div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search course">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input id="search-input" type="search" placeholder="Search chapters, patterns, algorithms, or Java files…" autocomplete="off" />
+      <kbd style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">ESC</kbd>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+
+<div class="docs-layout">
+  
+<aside class="sidebar">
+  <div class="sidebar-group-title">10-Day Curriculum</div>
+  <a class="sidebar-link " href="day-01.html" data-chapter-slug="day-01"><span><strong>Day 01</strong> · The Interview Playbook &amp; the Java Toolkit</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-02.html" data-chapter-slug="day-02"><span><strong>Day 02</strong> · Arrays, Strings &amp; Hashing</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-03.html" data-chapter-slug="day-03"><span><strong>Day 03</strong> · Two Pointers, Sliding Windows &amp; Intervals</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-04.html" data-chapter-slug="day-04"><span><strong>Day 04</strong> · Stacks, Queues, Monotonic Structures &amp; Linked Lists</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-05.html" data-chapter-slug="day-05"><span><strong>Day 05</strong> · Heaps, Sorting, Binary Search &amp; Ordered Maps</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-06.html" data-chapter-slug="day-06"><span><strong>Day 06</strong> · Trees, Tries &amp; Recursion</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-07.html" data-chapter-slug="day-07"><span><strong>Day 07</strong> · Graphs</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-08.html" data-chapter-slug="day-08"><span><strong>Day 08</strong> · Backtracking &amp; Dynamic Programming</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-09.html" data-chapter-slug="day-09"><span><strong>Day 09</strong> · Practical, Product-Flavoured Problems</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="day-10.html" data-chapter-slug="day-10"><span><strong>Day 10</strong> · Mock Interviews &amp; Final Review</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Reference Appendices</div>
+  <a class="sidebar-link " href="appendix-a.html" data-chapter-slug="appendix-a"><span><strong>Appendix A</strong> · Java Collections: Guarantees, Caveats &amp; When to Use Each</span><span class="sidebar-check">✓</span></a><a class="sidebar-link active" href="appendix-b.html" data-chapter-slug="appendix-b"><span><strong>Appendix B</strong> · Recognising Patterns: From Problem Signals to Techniques</span><span class="sidebar-check">✓</span></a><a class="sidebar-link " href="appendix-c.html" data-chapter-slug="appendix-c"><span><strong>Appendix C</strong> · Java Interview Cheat Sheet</span><span class="sidebar-check">✓</span></a>
+  <div class="sidebar-group-title">Resources</div>
+  <a class="sidebar-link" href="code.html"><span>☕ Interactive Code Explorer</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.pdf" target="_blank"><span>📄 Download Book PDF</span></a>
+  <a class="sidebar-link" href="downloads/problem-solving-with-java.epub"><span>📘 Download Book EPUB</span></a>
+</aside>
+
+  <article class="article-wrap">
+    
+    <div class="prose">
+      <h1
+id="appendix-b-recognising-patterns-from-problem-signals-to-techniques">Appendix
+B — Recognising Patterns: From Problem Signals to Techniques</h1>
+<p>The chapters teach each technique in its own context. This appendix
+works in the opposite direction. You start from a problem you haven’t
+seen and ask which technique it calls for.</p>
+<p>The trick is that problems rarely name their technique. They give it
+away through a <em>signal</em>:</p>
+<ul>
+<li>a phrase in the statement (“contiguous”, “at most k distinct”,
+“earliest deadline”);</li>
+<li>a constraint (n up to 20 invites exponential search, n up to 10⁶
+demands O(n log n));</li>
+<li>an operation you will have to repeat (“find the least-loaded
+worker”, “the value as of time t”).</li>
+</ul>
+<p>For practical, product-style problems the signal is almost always in
+the operations. So after reading the requirements, list the operations
+the solution must support. Then pick the structure that makes the most
+frequent one cheap.</p>
+<p>Use section 1 while planning. Use section 2 when you’ve listed the
+operations a design must support. Section 3 is a routine for when
+nothing comes to mind. Section 4 turns input sizes into a complexity
+target. Section 5 indexes every problem in the course, for spaced
+review.</p>
+<hr />
+<h2 id="signals-technique">1. Signals → technique</h2>
+<p>In the last column, “Day N, Pk” means Problem k of that chapter and
+“Ek” means Exercise k.</p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>If the problem says or implies…</th>
+<th>Try</th>
+<th>Typical cost</th>
+<th>Worked examples in the course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“count”, “how many times”, “group by”, “duplicates”</td>
+<td>hash-map counting or grouping</td>
+<td>O(n)</td>
+<td>Day 2, P3 Group Anagrams; P4 Top K Frequent Elements</td>
+</tr>
+<tr>
+<td>“a pair / complement / two items that sum to…”</td>
+<td>a hash map from value to index; or sort + two pointers</td>
+<td>O(n) / O(n log n)</td>
+<td>Day 2, P1 Two Sum; Day 3, P2 3Sum</td>
+</tr>
+<tr>
+<td>“contiguous subarray with sum = k” (negatives allowed)</td>
+<td>prefix sums + a hash map of prefixes seen</td>
+<td>O(n)</td>
+<td>Day 2, P6 Subarray Sum Equals K</td>
+</tr>
+<tr>
+<td>repeated “sum between i and j”</td>
+<td>a prefix-sum array</td>
+<td>O(1) per query</td>
+<td>Day 2, E5 Range Sum Query</td>
+</tr>
+<tr>
+<td>“longest / shortest substring or window such that…”</td>
+<td>sliding window: expand right, shrink left while invalid</td>
+<td>O(n)</td>
+<td>Day 3, P3–P5</td>
+</tr>
+<tr>
+<td>“sorted array”, “pairs / triples”, “in place”</td>
+<td>two pointers</td>
+<td>O(n)</td>
+<td>Day 3, P1 Merge Sorted Array; P2 3Sum; E2</td>
+</tr>
+<tr>
+<td>“intervals”, “overlaps”, “busy / free”, “schedule”</td>
+<td>sort by start and merge; or a sweep line of +1/−1 events</td>
+<td>O(n log n)</td>
+<td>Day 3, P6–P8; Day 10, Mock 3</td>
+</tr>
+<tr>
+<td>“minimum rooms / workers / servers at the same time”</td>
+<td>sweep line, or a min-heap of end times</td>
+<td>O(n log n)</td>
+<td>Day 3, P9 Meeting Rooms II</td>
+</tr>
+<tr>
+<td>“matching brackets”, “nested”, “undo”, “evaluate an expression”</td>
+<td>stack</td>
+<td>O(n)</td>
+<td>Day 4, P1 Valid Parentheses; P3 Decode String; P4 Basic Calculator
+II</td>
+</tr>
+<tr>
+<td>“next greater / smaller”, “how long until a larger value”</td>
+<td>monotonic stack</td>
+<td>O(n)</td>
+<td>Day 4, P5 Daily Temperatures; E3</td>
+</tr>
+<tr>
+<td>“max / min of every window of size k”</td>
+<td>monotonic deque</td>
+<td>O(n)</td>
+<td>Day 4, P6 Sliding Window Maximum</td>
+</tr>
+<tr>
+<td>“cache with eviction”, “least recently used”</td>
+<td>hash map + doubly linked list</td>
+<td>O(1)</td>
+<td>Day 4, P10 LRU Cache</td>
+</tr>
+<tr>
+<td>“k largest / smallest / most frequent / closest”</td>
+<td>a size-k heap whose head is the worst element kept; bucket sort for
+frequencies</td>
+<td>O(n log k)</td>
+<td>Day 2, P4; Day 5, P1–P3</td>
+</tr>
+<tr>
+<td>“merge k sorted streams / lists / feeds”</td>
+<td>k-way merge with a heap</td>
+<td>O(N log k)</td>
+<td>Day 5, P4 Merge k Sorted Lists; Day 9, P4</td>
+</tr>
+<tr>
+<td>“running median / percentile of a stream”</td>
+<td>two heaps</td>
+<td>O(log n) per insert</td>
+<td>Day 5, P5 Find Median; Day 9, P8</td>
+</tr>
+<tr>
+<td>“value at time t”, “latest at or before”, “as of”</td>
+<td><code>TreeMap.floorEntry</code>, or binary search over a sorted
+list</td>
+<td>O(log n)</td>
+<td>Day 5, P9 Time Based Key-Value Store</td>
+</tr>
+<tr>
+<td>“minimise the maximum”, “smallest capacity / speed such that…”</td>
+<td>binary search on the answer</td>
+<td>O(n log range)</td>
+<td>Day 5, P8 Ship Packages; E4 Koko</td>
+</tr>
+<tr>
+<td>“sorted but rotated”, “first / last position”</td>
+<td>binary search with a clear predicate</td>
+<td>O(log n)</td>
+<td>Day 5, P7; E3</td>
+</tr>
+<tr>
+<td>“hierarchy”, “parent id”, “nested folders / replies”</td>
+<td>build a children map, then DFS or BFS; check for cycles and
+orphans</td>
+<td>O(n)</td>
+<td>Day 6, P5 Build a Hierarchy</td>
+</tr>
+<tr>
+<td>“flatten nested lists / JSON / arrays”</td>
+<td>recursion, or an explicit stack of iterators</td>
+<td>O(total elements)</td>
+<td>Day 6, P6–P8</td>
+</tr>
+<tr>
+<td>“prefix”, “autocomplete”, “starts with”</td>
+<td>a trie; or sort + binary search on the prefix range</td>
+<td>O(length) per operation</td>
+<td>Day 6, P9 Trie; P10 Search Suggestions</td>
+</tr>
+<tr>
+<td>“grid”, “connected region”, “fill”, “islands”</td>
+<td>BFS or DFS over cells; union-find</td>
+<td>O(rows·cols)</td>
+<td>Day 7, P1 Flood Fill; P2 Number of Islands</td>
+</tr>
+<tr>
+<td>“fewest steps / hops / transformations” (unweighted)</td>
+<td>BFS, multi-source if there are several starts</td>
+<td>O(V + E)</td>
+<td>Day 7, P3 Rotting Oranges; P9 Word Ladder</td>
+</tr>
+<tr>
+<td>“dependencies”, “prerequisites”, “order of tasks”</td>
+<td>topological sort, with cycle detection</td>
+<td>O(V + E)</td>
+<td>Day 7, P6 Course Schedule II</td>
+</tr>
+<tr>
+<td>“cheapest / fastest route”, non-negative weights</td>
+<td>Dijkstra</td>
+<td>O((V + E) log V)</td>
+<td>Day 7, P7 Network Delay Time</td>
+</tr>
+<tr>
+<td>“merge records that share X”, “are these connected?”</td>
+<td>union-find</td>
+<td>~O(1) per operation</td>
+<td>Day 7, P8 Accounts Merge; E3</td>
+</tr>
+<tr>
+<td>“all combinations / subsets / permutations”</td>
+<td>backtracking: choose, explore, un-choose</td>
+<td>exponential; prune</td>
+<td>Day 8, P1–P5</td>
+</tr>
+<tr>
+<td>“number of ways”, “min cost”, “max value” over repeated choices</td>
+<td>dynamic programming</td>
+<td>states × transitions</td>
+<td>Day 8, P6–P11</td>
+</tr>
+<tr>
+<td>“within the last N seconds”, “rate limit”, “hits per window”</td>
+<td>a deque of timestamps or ring buckets; a token bucket</td>
+<td>O(1) amortised</td>
+<td>Day 4, E2 Hit Counter; Day 9, P3 and P7</td>
+</tr>
+<tr>
+<td>“assign to least loaded / next available”, “capacity”, “waiting
+queue”</td>
+<td>an ordered set keyed by (load, tie-break, id) + a FIFO queue</td>
+<td>O(log n)</td>
+<td>Day 9, P1 Conversation router; E1</td>
+</tr>
+<tr>
+<td>“transactions”, “rollback”, “undo / redo”, “snapshots”</td>
+<td>a stack of undo logs; versioned maps</td>
+<td>O(1) per write</td>
+<td>Day 9, P5; E2; E5</td>
+</tr>
+<tr>
+<td>“sessions”, “gaps of inactivity”, “per user over time”</td>
+<td>group by user, sort by time, one linear pass</td>
+<td>O(n log n)</td>
+<td>Day 9, P6 Session analytics</td>
+</tr>
+<tr>
+<td>“deadline”, “SLA”, “expires”, “wake at time t”</td>
+<td>a min-heap or ordered set of deadlines, with lazy invalidation</td>
+<td>O(log n)</td>
+<td>Day 9, P8; Day 10, Mock 1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="operations-structure">2. Operations → structure</h2>
+<p>In a practical problem, first list the operations. Then choose the
+structure that makes the most frequent operation cheap, and check that
+the others are still acceptable. The table gives the usual matches.
+Appendix A explains the caveats of each.</p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>You must support…</th>
+<th>Structure</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>find or update by id</td>
+<td><code>HashMap&lt;Id, State&gt;</code></td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>the “best” item by a changing score, with removals</td>
+<td><code>TreeSet&lt;Snapshot&gt;</code>, where the comparator ends with
+the id; on every change, remove the old snapshot and add the new
+one</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>the “best” item, append-only or with rare updates</td>
+<td><code>PriorityQueue</code> + lazy invalidation</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>a FIFO waiting line; requeue at the front</td>
+<td><code>ArrayDeque</code> (<code>offerLast</code> /
+<code>offerFirst</code>)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>the most recent N; a sliding time window</td>
+<td><code>ArrayDeque</code> of timestamps, evicting from the head</td>
+<td>O(1) amortised</td>
+</tr>
+<tr>
+<td>lookup “as of” a time; time-range queries</td>
+<td><code>TreeMap&lt;Long, V&gt;</code> (<code>floorEntry</code>,
+<code>subMap</code>)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>iteration in insertion order</td>
+<td><code>LinkedHashMap</code> / <code>LinkedHashSet</code></td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>how many keys hold each value (O(1) <code>COUNT</code>)</td>
+<td>a second <code>HashMap&lt;Value, Integer&gt;</code> kept in
+sync</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>candidates matching a prefix</td>
+<td>trie, or
+<code>TreeMap.subMap(prefix, prefix + Character.MAX_VALUE)</code></td>
+<td>trie: O(L) to reach a prefix of length L; <code>subMap</code>: O(log
+n) plus one step per match</td>
+</tr>
+<tr>
+<td>groups that merge over time</td>
+<td>union-find</td>
+<td>~O(1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="when-nothing-comes-to-mind">3. When nothing comes to mind</h2>
+<p>Being stuck in an interview is normal. What matters is that you keep
+moving and keep talking. The routine below takes about a minute:</p>
+<ol type="1">
+<li><strong>Say the brute force out loud, with its cost.</strong> It is
+usually correct, and it shows the interviewer your starting point. Very
+often its wasted work is where the insight comes from.</li>
+<li><strong>Ask which work is repeated.</strong> A repeated lookup
+suggests a hash map. A repeated “find the minimum” suggests a heap. A
+repeated range sum suggests prefix sums. A repeated “largest at or below
+x” suggests a <code>TreeMap</code> or binary search.</li>
+<li><strong>Ask whether sorting would help.</strong> Intervals, pairs,
+greedy choices and binary search all become easier on sorted data.</li>
+<li><strong>Ask whether it’s a graph in disguise.</strong> Grids,
+dependencies, “connected”, “reachable” and “fewest steps” are all graph
+problems.</li>
+<li><strong>Ask whether you can name a state and a transition.</strong>
+If a decision depends on the same smaller subproblem many times, it is
+dynamic programming.</li>
+<li><strong>If you’re still stuck, say so, and name the two options
+you’re weighing</strong> and your concern with each. Interviewers give
+hints to candidates who show where they are stuck.</li>
+</ol>
+<h2 id="input-size-complexity-target">4. Input size → complexity
+target</h2>
+<p>Assume roughly 10⁸ simple operations per second in Java. Divide that
+budget by the input size and you get the complexity you can afford:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>n up to</th>
+<th>Acceptable</th>
+<th>Typical technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>O(n!)</td>
+<td>permutations</td>
+</tr>
+<tr>
+<td>25</td>
+<td>O(2ⁿ)</td>
+<td>subsets, bitmask search</td>
+</tr>
+<tr>
+<td>500</td>
+<td>O(n³)</td>
+<td>triple loops</td>
+</tr>
+<tr>
+<td>5,000</td>
+<td>O(n²)</td>
+<td>all pairs, 2-D DP</td>
+</tr>
+<tr>
+<td>10⁶</td>
+<td>O(n log n)</td>
+<td>sort, heap, TreeMap, binary search</td>
+</tr>
+<tr>
+<td>more than 10⁷</td>
+<td>O(n) or better</td>
+<td>hashing, two pointers, one pass</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A practical problem usually gives no n, so ask for one. If the answer
+is “large”, aim for O(n log n) or better per batch and O(log n) or
+better per operation.</p>
+<hr />
+<h2 id="index-of-every-problem-in-the-course">5. Index of every problem
+in the course</h2>
+<p>This index lists every worked problem, exercise and mock in the
+course, chapter by chapter, under the same names and numbers the
+chapters use. Tick the problems you found shaky, and re-solve them cold
+a day or two later.</p>
+<h3 id="day-1-the-interview-playbook-and-the-java-toolkit">Day 1 — The
+Interview Playbook and the Java Toolkit</h3>
+<p><code>day-01-playbook-and-java-toolkit.md</code></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Open-Conversation Load Report</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — Run-Length Encoding and Decoding</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Merge Two Customer Exports</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Reverse Words in a String (LeetCode 151)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Average First-Response Time per Teammate</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="day-2-arrays-strings-and-hashing">Day 2 — Arrays, Strings and
+Hashing</h3>
+<p><code>day-02-arrays-strings-hashing.md</code></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Two Sum (LeetCode 1)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — First Unique Character in a String (LeetCode 387)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Group Anagrams (LeetCode 49)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Top K Frequent Elements (LeetCode 347)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Product of Array Except Self (LeetCode 238)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — Subarray Sum Equals K (LeetCode 560)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Longest Consecutive Sequence (LeetCode 128)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Valid Anagram (LeetCode 242)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Contains Duplicate II (LeetCode 219)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Isomorphic Strings (LeetCode 205)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Majority Element (LeetCode 169)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — Range Sum Query – Immutable (LeetCode 303)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 6 — Encode and Decode Strings (LeetCode 271)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3
+id="day-3-two-pointers-sliding-windows-intervals-and-the-sweep-line">Day
+3 — Two Pointers, Sliding Windows, Intervals and the Sweep Line</h3>
+<p><code>day-03-two-pointers-sliding-window-intervals.md</code></p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Merge Sorted Array (LeetCode 88)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — 3Sum (LeetCode 15)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Longest Substring Without Repeating Characters (LeetCode
+3)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Longest Substring with At Most K Distinct Characters
+(LeetCode 340)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Minimum Window Substring (LeetCode 76)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — Merge Intervals (LeetCode 56)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Insert Interval (LeetCode 57)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 8 — Interval List Intersections (LeetCode 986)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 9 — Meeting Rooms II (LeetCode 253)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Valid Palindrome (LeetCode 125)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Remove Duplicates from Sorted Array (LeetCode 26)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Permutation in String (LeetCode 567)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Fruit Into Baskets (LeetCode 904)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — Non-overlapping Intervals (LeetCode 435)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 6 — Car Pooling (LeetCode 1094)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3
+id="day-4-stacks-queues-deques-monotonic-structures-and-linked-lists">Day
+4 — Stacks, Queues, Deques, Monotonic Structures and Linked Lists</h3>
+<p><code>day-04-stacks-queues-linked-lists.md</code></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Valid Parentheses (LeetCode 20)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — Min Stack (LeetCode 155)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Decode String (LeetCode 394)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Basic Calculator II (LeetCode 227)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Daily Temperatures (LeetCode 739)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — Sliding Window Maximum (LeetCode 239)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Reverse Linked List (LeetCode 206)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 8 — Merge Two Sorted Lists (LeetCode 21)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 9 — Linked List Cycle I and II (LeetCode 141 and 142)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 10 — LRU Cache (LeetCode 146)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Design Circular Queue (LeetCode 622)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Design Hit Counter (LeetCode 362)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Next Greater Element II (LeetCode 503)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Asteroid Collision (LeetCode 735)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — Remove K Digits (LeetCode 402)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 6 — Reorder List (LeetCode 143)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="day-5-heaps-sorting-binary-search-and-ordered-maps">Day 5 —
+Heaps, Sorting, Binary Search and Ordered Maps</h3>
+<p><code>day-05-heaps-sorting-binary-search.md</code></p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Kth Largest Element in an Array (LeetCode 215)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — K Closest Points to Origin (LeetCode 973)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Top K Frequent Words (LeetCode 692)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Merge k Sorted Lists (LeetCode 23)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Find Median from Data Stream (LeetCode 295)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — Task Scheduler (LeetCode 621)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Search in Rotated Sorted Array (LeetCode 33)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 8 — Capacity To Ship Packages Within D Days (LeetCode
+1011)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 9 — Time Based Key-Value Store (LeetCode 981)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Last Stone Weight (LeetCode 1046)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Sort Characters By Frequency (LeetCode 451)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Find First and Last Position of Element in Sorted Array
+(LeetCode 34)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Koko Eating Bananas (LeetCode 875)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — My Calendar I (LeetCode 729)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 6 — Reorganize String (LeetCode 767)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="day-6-trees-tries-and-recursion">Day 6 — Trees, Tries and
+Recursion</h3>
+<p><code>day-06-trees-tries-recursion.md</code></p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Binary Tree Level Order Traversal (LeetCode 102)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — Diameter of Binary Tree (LeetCode 543)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Validate Binary Search Tree (LeetCode 98)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Lowest Common Ancestor of a Binary Tree (LeetCode
+236)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Build a Hierarchy from Parent-Pointer Rows</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — Flatten a Nested List of Integers</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Flatten Nested List Iterator (LeetCode 341)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 8 — Flatten a Nested Map to Dotted Keys</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 9 — Implement Trie (Prefix Tree) (LeetCode 208)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 10 — Search Suggestions System (LeetCode 1268)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 11 — Serialize and Deserialize Binary Tree (LeetCode
+297)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Invert Binary Tree (LeetCode 226)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Subtree of Another Tree (LeetCode 572)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Binary Tree Right Side View (LeetCode 199)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Path Sum II (LeetCode 113)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — Kth Smallest Element in a BST (LeetCode 230)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 6 — Design Add and Search Words Data Structure (LeetCode
+211)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="day-7-graphs">Day 7 — Graphs</h3>
+<p><code>day-07-graphs.md</code></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Flood Fill (LeetCode 733)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — Number of Islands (LeetCode 200)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Rotting Oranges (LeetCode 994)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Is Graph Bipartite? (LeetCode 785)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Clone Graph (LeetCode 133)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — Course Schedule II (LeetCode 210)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Network Delay Time (LeetCode 743)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 8 — Accounts Merge (LeetCode 721)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 9 — Word Ladder (LeetCode 127)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Number of Provinces (LeetCode 547)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Shortest Path in Binary Matrix (LeetCode 1091)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Redundant Connection (LeetCode 684)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Pacific Atlantic Water Flow (LeetCode 417)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — Evaluate Division (LeetCode 399)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 6 — Alien Dictionary (LeetCode 269)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="day-8-backtracking-and-dynamic-programming">Day 8 — Backtracking
+and Dynamic Programming</h3>
+<p><code>day-08-backtracking-dynamic-programming.md</code></p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Subsets and Subsets II (LeetCode 78 and 90)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — Permutations and Permutations II (LeetCode 46 and
+47)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — Generate Parentheses (LeetCode 22)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Combination Sum and Combination Sum II (LeetCode 39 and
+40)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — Word Search (LeetCode 79)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — House Robber (LeetCode 198)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Coin Change and Coin Change II (LeetCode 322 and
+518)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 8 — Word Break (LeetCode 139)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 9 — Longest Increasing Subsequence (LeetCode 300)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 10 — 0/1 Knapsack (classic problem; related to LeetCode 416
+and 474)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 11 — Edit Distance (LeetCode 72)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Letter Combinations of a Phone Number (LeetCode
+17)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Palindrome Partitioning (LeetCode 131)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Decode Ways (LeetCode 91)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Unique Paths and Minimum Path Sum (LeetCode 62 and
+64)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — Partition Equal Subset Sum (LeetCode 416)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 6 — Longest Common Subsequence (LeetCode 1143)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="day-9-practical-product-flavoured-problems">Day 9 — Practical,
+Product-Flavoured Problems</h3>
+<p><code>day-09-practical-product-problems.md</code></p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem 1 — Conversation router: a load balancer with capacities and
+a waiting queue</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 2 — Invite customers within 100 km of the office</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 3 — A per-key API rate limiter (related: LeetCode 359 and
+362)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 4 — Teammate notes feed with time-range retrieval (related:
+LeetCode 355)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 5 — In-memory key-value store with nested transactions</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 6 — Session analytics: sessions, averages and top journeys
+(related: LeetCode 1152)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 7 — Trending tags in the last five minutes (related:
+LeetCode 347 and 362)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Problem 8 — SLA monitor: first-response time, live breaches and
+percentiles (related: LeetCode 295)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 1 — Round-robin assignment with skills</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 2 — Undo and redo for a reply composer</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 3 — Deduplicating webhook deliveries with bounded
+memory</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 4 — Spreadsheet cells with references and cycle
+detection</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Exercise 5 — Versioned workspace configuration (LeetCode 1146)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="day-10-mock-interviews-and-final-review">Day 10 — Mock
+Interviews and Final Review</h3>
+<p><code>day-10-mock-interviews-and-final-review.md</code></p>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Shaky?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mock 1 — Teammate inbox with priority and snooze (60 minutes)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Mock 2 — Suggest help-center articles for a customer message (60
+minutes)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Mock 3 — Earliest meeting slot for a team (45-minute sprint)</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+    </div>
+    <footer class="chapter-footer">
+      <button id="complete-toggle" class="complete-toggle" type="button" data-slug="appendix-b">Mark chapter complete</button>
+      <div class="pager-grid"><a class="pager-card prev" href="appendix-a.html"><span class="pager-dir">← PREVIOUS</span><span class="pager-title">Appendix A · Java Collections: Guarantees, Caveats &amp; When to Use Each</span></a><a class="pager-card next" href="appendix-c.html"><span class="pager-dir">NEXT →</span><span class="pager-title">Appendix C · Java Interview Cheat Sheet</span></a></div>
+    </footer>
+  </article>
+  <aside class="toc-rail" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list"><li><a class="toc-h2" href="#signals-technique">1. Signals → technique</a></li>
+<li><a class="toc-h2" href="#operations-structure">2. Operations → structure</a></li>
+<li><a class="toc-h2" href="#when-nothing-comes-to-mind">3. When nothing comes to mind</a></li>
+<li><a class="toc-h2" href="#input-size-complexity-target">4. Input size → complexity
+target</a></li>
+<li><a class="toc-h2" href="#index-of-every-problem-in-the-course">5. Index of every problem
+in the course</a></li>
+<li><a class="toc-h3" href="#day-1-the-interview-playbook-and-the-java-toolkit">Day 1 — The
+Interview Playbook and the Java Toolkit</a></li>
+<li><a class="toc-h3" href="#day-2-arrays-strings-and-hashing">Day 2 — Arrays, Strings and
+Hashing</a></li>
+<li><a class="toc-h3" href="#day-3-two-pointers-sliding-windows-intervals-and-the-sweep-line">Day
+3 — Two Pointers, Sliding Windows, Intervals and the Sweep Line</a></li>
+<li><a class="toc-h3" href="#day-4-stacks-queues-deques-monotonic-structures-and-linked-lists">Day
+4 — Stacks, Queues, Deques, Monotonic Structures and Linked Lists</a></li>
+<li><a class="toc-h3" href="#day-5-heaps-sorting-binary-search-and-ordered-maps">Day 5 —
+Heaps, Sorting, Binary Search and Ordered Maps</a></li>
+<li><a class="toc-h3" href="#day-6-trees-tries-and-recursion">Day 6 — Trees, Tries and
+Recursion</a></li>
+<li><a class="toc-h3" href="#day-7-graphs">Day 7 — Graphs</a></li>
+<li><a class="toc-h3" href="#day-8-backtracking-and-dynamic-programming">Day 8 — Backtracking
+and Dynamic Programming</a></li>
+<li><a class="toc-h3" href="#day-9-practical-product-flavoured-problems">Day 9 — Practical,
+Product-Flavoured Problems</a></li>
+<li><a class="toc-h3" href="#day-10-mock-interviews-and-final-review">Day 10 — Mock
+Interviews and Final Review</a></li></ul>
+  </aside>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
