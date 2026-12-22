@@ -368,6 +368,33 @@
     }
   };
 
+  /* 9. GoatCounter Custom Events (Downloads, Code Copies, Completions) ---- */
+  const trackEvent = (path, title) => {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path, title, event: true });
+    }
+  };
+
+  document.addEventListener("click", (e) => {
+    const dl = e.target.closest('a[href$=".pdf"], a[href$=".epub"]');
+    if (dl) {
+      const file = dl.getAttribute("href").split("/").pop();
+      trackEvent(`download/${file}`, `Download: ${file}`);
+      return;
+    }
+    const copyBtn = e.target.closest("#viewer-copy-btn");
+    if (copyBtn) {
+      const fname = document.getElementById("viewer-filename")?.textContent || "unknown";
+      trackEvent(`code-copy/${fname}`, `Copy Java: ${fname}`);
+      return;
+    }
+    const doneBtn = e.target.closest("#complete-toggle");
+    if (doneBtn && doneBtn.classList.contains("is-done")) {
+      const slug = doneBtn.getAttribute("data-slug");
+      trackEvent(`chapter-done/${slug}`, `Completed: ${slug}`);
+    }
+  });
+
   window.addEventListener("DOMContentLoaded", () => {
     syncProgressUI();
     enhanceCodeBlocks();
