@@ -219,6 +219,14 @@ def wrap_page(title: str, description: str, body: str, active_nav: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(title)} · Practical Problem Solving in Java</title>
   <meta name="description" content="{html.escape(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{html.escape(title)} · Practical Problem Solving in Java" />
+  <meta property="og:description" content="{html.escape(description)}" />
+  <meta property="og:image" content="https://maneeshchaturvedi.github.io/problem-solving-course/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://maneeshchaturvedi.github.io/problem-solving-course/assets/og-card.png" />
   <link rel="stylesheet" href="assets/style.css" />
   <script src="assets/videos.js"></script>
 </head>
